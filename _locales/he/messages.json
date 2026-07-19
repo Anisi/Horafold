@@ -172,5 +172,9 @@
         "content": "$1"
       }
     }
+  },
+  "badgeOrig": {
+    "message": "מקור",
+    "description": "Small badge shown when a converted value is flipped back to the page original."
   }
 }

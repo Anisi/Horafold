@@ -16,7 +16,10 @@
   function localDefaults() {
     const r = Intl.DateTimeFormat().resolvedOptions();
     return {
-      tz: r.timeZone || "UTC",
+      // Values with their own offset (Z, +08:00, <time datetime>) convert from
+      // that offset; for bare times the page's zone can't be detected, so
+      // fall back to UTC rather than silently assuming the user's own zone.
+      tz: "UTC",
       displayTz: r.timeZone || "UTC", // where to show times; defaults to your own zone
       sourceCalendar: "auto",
       displayCalendar: r.calendar || "gregory",

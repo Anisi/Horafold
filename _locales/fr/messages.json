@@ -1,0 +1,180 @@
+{
+  "appName": {
+    "message": "Horafold"
+  },
+  "appTitle": {
+    "message": "Horafold — Convertisseur de fuseau horaire et de calendrier"
+  },
+  "appDesc": {
+    "message": "Affichez les dates et heures des pages dans votre fuseau horaire et votre calendrier. Compatible avec les calendriers grégorien, jalali, hijri et plus encore. Activez-le site par site."
+  },
+  "actionTitle": {
+    "message": "Horafold — Convertir les dates et heures de cette page"
+  },
+  "popupLoading": {
+    "message": "Chargement…"
+  },
+  "popupUnavailable": {
+    "message": "Horafold ne peut pas fonctionner sur cette page"
+  },
+  "switchTitle": {
+    "message": "Convertir les dates et heures sur ce site"
+  },
+  "headTimes": {
+    "message": "Heures affichées dans votre fuseau horaire"
+  },
+  "headDates": {
+    "message": "Dates affichées dans votre calendrier"
+  },
+  "pageUses": {
+    "message": "La page utilise"
+  },
+  "youSee": {
+    "message": "Vous voyez"
+  },
+  "srcTitle": {
+    "message": "Modifier le fuseau horaire ou le calendrier de la page"
+  },
+  "dstTitle": {
+    "message": "Modifier votre fuseau horaire ou votre calendrier"
+  },
+  "tip": {
+    "message": "Sélectionnez un côté pour modifier son fuseau horaire ou son calendrier."
+  },
+  "egNow": {
+    "message": "maintenant"
+  },
+  "egToday": {
+    "message": "aujourd’hui"
+  },
+  "egBecomes": {
+    "message": "devient"
+  },
+  "alreadyMatches": {
+    "message": "Cette page correspond déjà à vos réglages."
+  },
+  "pickerSrcTitle": {
+    "message": "Fuseau horaire et calendrier de la page"
+  },
+  "pickerDstTitle": {
+    "message": "Votre fuseau horaire et votre calendrier"
+  },
+  "pageCalendarLabel": {
+    "message": "Calendrier de la page : $CAL$",
+    "placeholders": {
+      "cal": {
+        "content": "$1"
+      }
+    }
+  },
+  "yourCalendarLabel": {
+    "message": "Votre calendrier : $CAL$",
+    "placeholders": {
+      "cal": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchPlaceholder": {
+    "message": "Rechercher une ville ou un décalage UTC (par exemple, +5:30)"
+  },
+  "noZone": {
+    "message": "Aucun fuseau horaire correspondant trouvé."
+  },
+  "saveFull": {
+    "message": "Enregistrement impossible. Chrome Sync est saturé."
+  },
+  "showConversions": {
+    "message": "Afficher les conversions"
+  },
+  "modeReplace": {
+    "message": "Remplacer le texte"
+  },
+  "modeHover": {
+    "message": "Au survol"
+  },
+  "moreSettings": {
+    "message": "Plus de réglages"
+  },
+  "howToRead": {
+    "message": "Comment interpréter"
+  },
+  "orderAuto": {
+    "message": "Automatique"
+  },
+  "orderMdy": {
+    "message": "Mois / Jour / Année"
+  },
+  "orderDmy": {
+    "message": "Jour / Mois / Année"
+  },
+  "useForNew": {
+    "message": "Utiliser pour les nouveaux sites"
+  },
+  "useForNewSub": {
+    "message": "Appliquer ces réglages aux autres sites."
+  },
+  "footer": {
+    "message": "Aucun suivi. Réglages enregistrés avec Chrome Sync."
+  },
+  "calAuto": {
+    "message": "Détection automatique"
+  },
+  "calGregory": {
+    "message": "Grégorien"
+  },
+  "calPersian": {
+    "message": "Jalali / Hijri solaire"
+  },
+  "calIslamicUmalqura": {
+    "message": "Hijri (Umm al-Qura)"
+  },
+  "calIslamicCivil": {
+    "message": "Hijri (tabulaire)"
+  },
+  "calBuddhist": {
+    "message": "Bouddhiste"
+  },
+  "calIndian": {
+    "message": "National indien"
+  },
+  "calRoc": {
+    "message": "Minguo (République de Chine)"
+  },
+  "calJapanese": {
+    "message": "Japonais"
+  },
+  "calCoptic": {
+    "message": "Copte"
+  },
+  "calEthiopic": {
+    "message": "Éthiopien"
+  },
+  "headBoth": {
+    "message": "Dates et heures à votre façon"
+  },
+  "headNone": {
+    "message": "La page correspond déjà à vos réglages"
+  },
+  "conversionSettings": {
+    "message": "Réglages de conversion"
+  },
+  "close": {
+    "message": "Fermer"
+  },
+  "calendar": {
+    "message": "Calendrier"
+  },
+  "shownIn": {
+    "message": "Affiché dans $ZONE$. Cliquez pour voir l’original de la page.",
+    "placeholders": {
+      "zone": {
+        "content": "$1"
+      }
+    }
+  },
+  "badgeOrig": {
+    "message": "orig.",
+    "description": "Small badge shown when a converted value is flipped back to the page original."
+  }
+}

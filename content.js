@@ -10,6 +10,7 @@
   const DEFAULTS = { enabled: false, ...TZL.localDefaults() };
   const pad = TZL.pad;
   const t = (key, subs, fallback) => chrome.i18n.getMessage(key, subs) || fallback;
+  const ORIG_BADGE = t("badgeOrig", null, "orig"); // CSS reads this via data-tzl-badge
 
   /** Human label for the zone converted values are shown in. */
   const destLabel = () => (cfg.displayTz || LOCAL_TZ).replace(/_/g, " ");
@@ -127,6 +128,7 @@
     span.textContent = tooltipMode ? original : local;
     span.dataset.tzlLocal = local;
     span.dataset.tzlOriginal = original;
+    span.dataset.tzlBadge = ORIG_BADGE;
     span.title = tooltipMode
       ? `${local} — ${destLabel()}`
       : t("shownIn", [destLabel()], `Shown in ${destLabel()}. Click to see the page's original.`);
@@ -204,6 +206,7 @@
       el.dataset.tzlDone = "1";
       el.dataset.tzlOriginal = el.textContent;
       el.dataset.tzlLocal = local;
+      el.dataset.tzlBadge = ORIG_BADGE;
       el.classList.add("tzl");
       if (cfg.mode === "tooltip") {
         el.classList.add("tzl-hint");

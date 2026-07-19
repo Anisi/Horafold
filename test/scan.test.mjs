@@ -165,5 +165,29 @@ for (const cal of ["persian", "islamic-umalqura", "indian"]) {
   check(`${cal} round-trip (${SAMPLES} dates${firstBad ? ", first bad " + firstBad : ""})`, bad, 0);
 }
 
+console.log("\nlocales");
+const localeRoot = path.join(root, "_locales");
+const localeFiles = fs.readdirSync(localeRoot)
+  .map((locale) => [locale, path.join(localeRoot, locale, "messages.json")])
+  .filter(([, file]) => fs.existsSync(file));
+const englishMessages = JSON.parse(fs.readFileSync(path.join(localeRoot, "en", "messages.json"), "utf8"));
+const englishKeys = Object.keys(englishMessages).sort();
+const tokens = (message) => [...message.matchAll(/\$[A-Z][A-Z0-9_]*\$/g)].map((match) => match[0]).sort();
+const placeholders = (entry) => Object.entries(entry.placeholders || {})
+  .map(([name, value]) => `${name}:${value.content}`)
+  .sort();
+
+for (const [locale, file] of localeFiles) {
+  const messages = JSON.parse(fs.readFileSync(file, "utf8"));
+  check(`${locale} has every message key`, Object.keys(messages).sort().join("|"), englishKeys.join("|"));
+  const invalid = englishKeys.filter((key) =>
+    typeof messages[key]?.message !== "string" ||
+    !messages[key].message.trim() ||
+    tokens(messages[key].message).join("|") !== tokens(englishMessages[key].message).join("|") ||
+    placeholders(messages[key]).join("|") !== placeholders(englishMessages[key]).join("|")
+  );
+  check(`${locale} messages and placeholders are valid`, invalid.join("|"), "");
+}
+
 console.log(failed ? `\n${failed} test(s) failed` : "\nall tests passed");
 process.exit(failed ? 1 : 0);

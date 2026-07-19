@@ -1,0 +1,180 @@
+{
+  "appName": {
+    "message": "Horafold"
+  },
+  "appTitle": {
+    "message": "Horafold — Zeitzonen- und Kalenderkonverter"
+  },
+  "appDesc": {
+    "message": "Zeigt Datums- und Zeitangaben von Webseiten in Ihrer Zeitzone und Ihrem Kalender an. Unterstützt gregorianische, Jalali-, Hijri- und weitere Kalender. Für jede Website einzeln aktivierbar."
+  },
+  "actionTitle": {
+    "message": "Horafold — Datums- und Zeitangaben dieser Seite umrechnen"
+  },
+  "popupLoading": {
+    "message": "Wird geladen…"
+  },
+  "popupUnavailable": {
+    "message": "Horafold kann auf dieser Seite nicht ausgeführt werden"
+  },
+  "switchTitle": {
+    "message": "Datums- und Zeitangaben auf dieser Website umrechnen"
+  },
+  "headTimes": {
+    "message": "Zeiten in Ihrer Zeitzone"
+  },
+  "headDates": {
+    "message": "Datumsangaben in Ihrem Kalender"
+  },
+  "pageUses": {
+    "message": "Seite verwendet"
+  },
+  "youSee": {
+    "message": "Sie sehen"
+  },
+  "srcTitle": {
+    "message": "Zeitzone oder Kalender der Seite ändern"
+  },
+  "dstTitle": {
+    "message": "Ihre Zeitzone oder Ihren Kalender ändern"
+  },
+  "tip": {
+    "message": "Wählen Sie eine Seite aus, um ihre Zeitzone oder ihren Kalender zu ändern."
+  },
+  "egNow": {
+    "message": "jetzt"
+  },
+  "egToday": {
+    "message": "heute"
+  },
+  "egBecomes": {
+    "message": "wird zu"
+  },
+  "alreadyMatches": {
+    "message": "Diese Seite entspricht bereits Ihren Einstellungen."
+  },
+  "pickerSrcTitle": {
+    "message": "Zeitzone und Kalender der Seite"
+  },
+  "pickerDstTitle": {
+    "message": "Ihre Zeitzone und Ihr Kalender"
+  },
+  "pageCalendarLabel": {
+    "message": "Kalender der Seite: $CAL$",
+    "placeholders": {
+      "cal": {
+        "content": "$1"
+      }
+    }
+  },
+  "yourCalendarLabel": {
+    "message": "Ihr Kalender: $CAL$",
+    "placeholders": {
+      "cal": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchPlaceholder": {
+    "message": "Stadt oder UTC-Abweichung suchen (zum Beispiel +5:30)"
+  },
+  "noZone": {
+    "message": "Keine passende Zeitzone gefunden."
+  },
+  "saveFull": {
+    "message": "Speichern nicht möglich. Chrome Sync ist voll."
+  },
+  "showConversions": {
+    "message": "Umrechnungen anzeigen"
+  },
+  "modeReplace": {
+    "message": "Text ersetzen"
+  },
+  "modeHover": {
+    "message": "Beim Darüberfahren"
+  },
+  "moreSettings": {
+    "message": "Weitere Einstellungen"
+  },
+  "howToRead": {
+    "message": "So lesen"
+  },
+  "orderAuto": {
+    "message": "Automatisch"
+  },
+  "orderMdy": {
+    "message": "Monat / Tag / Jahr"
+  },
+  "orderDmy": {
+    "message": "Tag / Monat / Jahr"
+  },
+  "useForNew": {
+    "message": "Für neue Websites verwenden"
+  },
+  "useForNewSub": {
+    "message": "Andere Websites mit diesen Einstellungen beginnen."
+  },
+  "footer": {
+    "message": "Kein Tracking. Einstellungen werden mit Chrome Sync gespeichert."
+  },
+  "calAuto": {
+    "message": "Automatisch erkennen"
+  },
+  "calGregory": {
+    "message": "Gregorianisch"
+  },
+  "calPersian": {
+    "message": "Jalali / Solar-Hijri"
+  },
+  "calIslamicUmalqura": {
+    "message": "Hijri (Umm al-Qura)"
+  },
+  "calIslamicCivil": {
+    "message": "Hijri (tabellarisch)"
+  },
+  "calBuddhist": {
+    "message": "Buddhistisch"
+  },
+  "calIndian": {
+    "message": "Indischer Nationalkalender"
+  },
+  "calRoc": {
+    "message": "Minguo (Republik China)"
+  },
+  "calJapanese": {
+    "message": "Japanisch"
+  },
+  "calCoptic": {
+    "message": "Koptisch"
+  },
+  "calEthiopic": {
+    "message": "Äthiopisch"
+  },
+  "headBoth": {
+    "message": "Datum und Uhrzeit auf Ihre Art"
+  },
+  "headNone": {
+    "message": "Die Seite entspricht bereits Ihren Einstellungen"
+  },
+  "conversionSettings": {
+    "message": "Umrechnungseinstellungen"
+  },
+  "close": {
+    "message": "Schließen"
+  },
+  "calendar": {
+    "message": "Kalender"
+  },
+  "shownIn": {
+    "message": "In $ZONE$ angezeigt. Klicken Sie, um das Original der Seite zu sehen.",
+    "placeholders": {
+      "zone": {
+        "content": "$1"
+      }
+    }
+  },
+  "badgeOrig": {
+    "message": "Orig.",
+    "description": "Small badge shown when a converted value is flipped back to the page original."
+  }
+}

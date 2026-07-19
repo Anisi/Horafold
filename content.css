@@ -41,7 +41,7 @@
 .tzl.tzl-original { border-bottom-style: dashed !important; }
 
 .tzl.tzl-original::after {
-  content: "orig";
+  content: attr(data-tzl-badge);
   width: auto;
   height: auto;
   font-size: 0.65em;

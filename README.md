@@ -59,7 +59,7 @@ Behavior details:
 
 ## Languages
 
-The popup follows your browser's language and falls back to English. It ships with **English, Persian (فارسی), Arabic (العربية), and Hebrew (עברית)**, with right-to-left layout applied automatically. Translations live in [`_locales/`](_locales/) — see [CONTRIBUTING.md](CONTRIBUTING.md) to add one.
+The popup follows your browser's language and falls back to English. It ships with **English, Persian (فارسی), Arabic (العربية), Hebrew (עברית), Brazilian and European Portuguese (Português), Spanish (Español), French (Français), German (Deutsch), Simplified Chinese (简体中文), and Japanese (日本語)**, with right-to-left layout applied automatically. Translations live in [`_locales/`](_locales/) — see [CONTRIBUTING.md](CONTRIBUTING.md) to add one.
 
 ## Development
 
@@ -70,7 +70,7 @@ npm run build  # produces horafold.zip for the Chrome Web Store
 
 | File | Role |
 |---|---|
-| `_locales/` | UI translations (`en`, `fa`, `ar`, `he`) via `chrome.i18n` |
+| `_locales/` | UI translations (`en`, `fa`, `ar`, `he`, `pt_BR`, `pt_PT`, `es`, `fr`, `de`, `zh_CN`, `ja`) via `chrome.i18n` |
 | `common.js` | Shared helpers (defaults, host parsing, badge color) used by every context |
 | `calendars.js` | Gregorian ⇄ other calendars, via ICU + a calibrated inverse search |
 | `tz-core.js` | Timezone math and all date/time pattern detection (no DOM) |
