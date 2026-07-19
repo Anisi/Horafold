@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "test": "TZ=Europe/Berlin node test/scan.test.mjs",
-    "build": "rm -f horafold.zip && zip -r horafold.zip manifest.json *.js *.html *.css icons/icon16.png icons/icon48.png icons/icon128.png"
+    "build": "rm -f horafold.zip && zip -r horafold.zip manifest.json *.js *.html *.css _locales icons/icon16.png icons/icon48.png icons/icon128.png"
   },
   "license": "MIT"
 }

@@ -1,0 +1,176 @@
+{
+  "appName": {
+    "message": "Horafold"
+  },
+  "appTitle": {
+    "message": "Horafold — مُحوِّل المنطقة الزمنية والتقويم"
+  },
+  "appDesc": {
+    "message": "تواريخ وأوقات صفحات الويب بمنطقتك الزمنية وتقويمك. يدعم الميلادي والجلالي والهجري وغيرها، ويُفعّل لكل موقع."
+  },
+  "actionTitle": {
+    "message": "Horafold — حوّل تواريخ وأوقات هذه الصفحة"
+  },
+  "popupLoading": {
+    "message": "جارٍ التحميل…"
+  },
+  "popupUnavailable": {
+    "message": "لا يعمل Horafold على هذه الصفحة"
+  },
+  "switchTitle": {
+    "message": "تحويل التواريخ والأوقات في هذا الموقع"
+  },
+  "headTimes": {
+    "message": "الأوقات بتوقيت منطقتك"
+  },
+  "headDates": {
+    "message": "التواريخ بتقويمك"
+  },
+  "pageUses": {
+    "message": "تعرض الصفحة"
+  },
+  "youSee": {
+    "message": "ما تراه"
+  },
+  "srcTitle": {
+    "message": "تغيير المنطقة الزمنية أو تقويم الصفحة"
+  },
+  "dstTitle": {
+    "message": "تغيير منطقتك الزمنية أو تقويمك"
+  },
+  "tip": {
+    "message": "يمكنك اختيار أي جانب لتغيير منطقته الزمنية أو تقويمه."
+  },
+  "egNow": {
+    "message": "الآن"
+  },
+  "egToday": {
+    "message": "اليوم"
+  },
+  "egBecomes": {
+    "message": "يصبح"
+  },
+  "alreadyMatches": {
+    "message": "هذه الصفحة تطابق إعداداتك بالفعل."
+  },
+  "pickerSrcTitle": {
+    "message": "المنطقة الزمنية وتقويم الصفحة"
+  },
+  "pickerDstTitle": {
+    "message": "منطقتك الزمنية وتقويمك"
+  },
+  "pageCalendarLabel": {
+    "message": "تقويم الصفحة: $CAL$",
+    "placeholders": {
+      "cal": {
+        "content": "$1"
+      }
+    }
+  },
+  "yourCalendarLabel": {
+    "message": "تقويمك: $CAL$",
+    "placeholders": {
+      "cal": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchPlaceholder": {
+    "message": "ابحث بالمدينة أو فارق التوقيت (مثال ‎+5:30)"
+  },
+  "noZone": {
+    "message": "لا توجد منطقة زمنية مطابقة."
+  },
+  "saveFull": {
+    "message": "تعذّر الحفظ. مساحة مزامنة كروم ممتلئة."
+  },
+  "showConversions": {
+    "message": "عرض التحويلات"
+  },
+  "modeReplace": {
+    "message": "استبدال النص"
+  },
+  "modeHover": {
+    "message": "عند الإشارة"
+  },
+  "moreSettings": {
+    "message": "المزيد من الإعدادات"
+  },
+  "howToRead": {
+    "message": "طريقة قراءة"
+  },
+  "orderAuto": {
+    "message": "تلقائي"
+  },
+  "orderMdy": {
+    "message": "شهر / يوم / سنة"
+  },
+  "orderDmy": {
+    "message": "يوم / شهر / سنة"
+  },
+  "useForNew": {
+    "message": "استخدام للمواقع الجديدة"
+  },
+  "useForNewSub": {
+    "message": "ابدأ المواقع الأخرى بهذه الإعدادات."
+  },
+  "footer": {
+    "message": "بدون تتبّع. تُحفظ الإعدادات عبر مزامنة كروم."
+  },
+  "calAuto": {
+    "message": "كشف تلقائي"
+  },
+  "calGregory": {
+    "message": "ميلادي"
+  },
+  "calPersian": {
+    "message": "جلالي / هجري شمسي"
+  },
+  "calIslamicUmalqura": {
+    "message": "هجري (أم القرى)"
+  },
+  "calIslamicCivil": {
+    "message": "هجري (مدني)"
+  },
+  "calBuddhist": {
+    "message": "بوذي"
+  },
+  "calIndian": {
+    "message": "هندي وطني"
+  },
+  "calRoc": {
+    "message": "مينغو (جمهورية الصين)"
+  },
+  "calJapanese": {
+    "message": "ياباني"
+  },
+  "calCoptic": {
+    "message": "قبطي"
+  },
+  "calEthiopic": {
+    "message": "إثيوبي"
+  },
+  "headBoth": {
+    "message": "التواريخ والأوقات بطريقتك"
+  },
+  "headNone": {
+    "message": "هذه الصفحة تطابق إعداداتك بالفعل"
+  },
+  "conversionSettings": {
+    "message": "إعدادات التحويل"
+  },
+  "close": {
+    "message": "إغلاق"
+  },
+  "calendar": {
+    "message": "التقويم"
+  },
+  "shownIn": {
+    "message": "معروض بتوقيت $ZONE$. انقر لرؤية النص الأصلي في الصفحة.",
+    "placeholders": {
+      "zone": {
+        "content": "$1"
+      }
+    }
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "appName": {
+    "message": "Horafold"
+  },
+  "appTitle": {
+    "message": "Horafold — ממיר אזור זמן ולוח שנה"
+  },
+  "appDesc": {
+    "message": "תאריכים ושעות מכל דף אינטרנט באזור הזמן ובלוח השנה שלך. תמיכה בגרגוריאני, ג׳לאלי, היג׳רי ועוד. הפעלה נפרדת לכל אתר."
+  },
+  "actionTitle": {
+    "message": "Horafold — המרת התאריכים והשעות בדף הזה"
+  },
+  "popupLoading": {
+    "message": "טוען…"
+  },
+  "popupUnavailable": {
+    "message": "Horafold לא פועל בדף זה"
+  },
+  "switchTitle": {
+    "message": "המרת תאריכים ושעות באתר זה"
+  },
+  "headTimes": {
+    "message": "השעות באזור הזמן שלך"
+  },
+  "headDates": {
+    "message": "התאריכים בלוח השנה שלך"
+  },
+  "pageUses": {
+    "message": "הדף מציג"
+  },
+  "youSee": {
+    "message": "אצלך"
+  },
+  "srcTitle": {
+    "message": "שינוי אזור הזמן או לוח השנה של הדף"
+  },
+  "dstTitle": {
+    "message": "שינוי אזור הזמן או לוח השנה שלך"
+  },
+  "tip": {
+    "message": "אפשר לבחור בכל צד כדי לשנות את אזור הזמן או לוח השנה שלו."
+  },
+  "egNow": {
+    "message": "עכשיו"
+  },
+  "egToday": {
+    "message": "היום"
+  },
+  "egBecomes": {
+    "message": "הופך ל־"
+  },
+  "alreadyMatches": {
+    "message": "דף זה כבר תואם את ההגדרות שלך."
+  },
+  "pickerSrcTitle": {
+    "message": "אזור זמן ולוח שנה של הדף"
+  },
+  "pickerDstTitle": {
+    "message": "אזור הזמן ולוח השנה שלך"
+  },
+  "pageCalendarLabel": {
+    "message": "לוח הדף: $CAL$",
+    "placeholders": {
+      "cal": {
+        "content": "$1"
+      }
+    }
+  },
+  "yourCalendarLabel": {
+    "message": "הלוח שלך: $CAL$",
+    "placeholders": {
+      "cal": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchPlaceholder": {
+    "message": "חפש עיר או היסט UTC (למשל ‎+5:30)"
+  },
+  "noZone": {
+    "message": "לא נמצא אזור זמן תואם."
+  },
+  "saveFull": {
+    "message": "השמירה נכשלה — אחסון הסנכרון מלא."
+  },
+  "showConversions": {
+    "message": "הצגת המרות"
+  },
+  "modeReplace": {
+    "message": "החלפת טקסט"
+  },
+  "modeHover": {
+    "message": "בריחוף"
+  },
+  "moreSettings": {
+    "message": "הגדרות נוספות"
+  },
+  "howToRead": {
+    "message": "כיצד לקרוא"
+  },
+  "orderAuto": {
+    "message": "אוטומטי"
+  },
+  "orderMdy": {
+    "message": "חודש / יום / שנה"
+  },
+  "orderDmy": {
+    "message": "יום / חודש / שנה"
+  },
+  "useForNew": {
+    "message": "שימוש באתרים חדשים"
+  },
+  "useForNewSub": {
+    "message": "אתרים אחרים יתחילו עם ההגדרות האלה."
+  },
+  "footer": {
+    "message": "ללא מעקב. ההגדרות נשמרות בסנכרון של Chrome."
+  },
+  "calAuto": {
+    "message": "זיהוי אוטומטי"
+  },
+  "calGregory": {
+    "message": "גרגוריאני"
+  },
+  "calPersian": {
+    "message": "ג׳לאלי / היג׳רי שמשי"
+  },
+  "calIslamicUmalqura": {
+    "message": "היג׳רי (אום אל-קורא)"
+  },
+  "calIslamicCivil": {
+    "message": "היג׳רי (טבלאי)"
+  },
+  "calBuddhist": {
+    "message": "בודהיסטי"
+  },
+  "calIndian": {
+    "message": "הודי לאומי"
+  },
+  "calRoc": {
+    "message": "מינגו (הרפובליקה הסינית)"
+  },
+  "calJapanese": {
+    "message": "יפני"
+  },
+  "calCoptic": {
+    "message": "קופטי"
+  },
+  "calEthiopic": {
+    "message": "אתיופי"
+  },
+  "headBoth": {
+    "message": "תאריכים ושעות בדרך שלך"
+  },
+  "headNone": {
+    "message": "הדף כבר תואם את ההגדרות שלך"
+  },
+  "conversionSettings": {
+    "message": "הגדרות המרה"
+  },
+  "close": {
+    "message": "סגירה"
+  },
+  "calendar": {
+    "message": "לוח שנה"
+  },
+  "shownIn": {
+    "message": "מוצג לפי $ZONE$. לחיצה תציג את המקור שבדף.",
+    "placeholders": {
+      "zone": {
+        "content": "$1"
+      }
+    }
+  }
+}

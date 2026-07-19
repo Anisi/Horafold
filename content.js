@@ -9,6 +9,7 @@
   const LOCAL_TZ = Intl.DateTimeFormat().resolvedOptions().timeZone || "local time";
   const DEFAULTS = { enabled: false, ...TZL.localDefaults() };
   const pad = TZL.pad;
+  const t = (key, subs, fallback) => chrome.i18n.getMessage(key, subs) || fallback;
 
   /** Human label for the zone converted values are shown in. */
   const destLabel = () => (cfg.displayTz || LOCAL_TZ).replace(/_/g, " ");
@@ -131,7 +132,7 @@
     span.dataset.tzlOriginal = original;
     span.title = tooltipMode
       ? `${local} — ${destLabel()}`
-      : `Shown in ${destLabel()}. Click to see the page's original.`;
+      : t("shownIn", [destLabel()], `Shown in ${destLabel()}. Click to see the page's original.`);
     return span;
   }
 
@@ -212,7 +213,7 @@
         el.title = `${local} — ${destLabel()}`;
       } else {
         el.textContent = local;
-        el.title = `Shown in ${destLabel()}. Click to see the page's original.`;
+        el.title = t("shownIn", [destLabel()], `Shown in ${destLabel()}. Click to see the page's original.`);
       }
     }
   }
@@ -240,7 +241,7 @@
     el.classList.toggle("tzl-original", !showingOriginal);
     el.classList.toggle("tzl-hint", !showingOriginal && cfg.mode === "tooltip");
     el.title = showingOriginal
-      ? `Shown in ${destLabel()}. Click to see the page's original.`
+      ? t("shownIn", [destLabel()], `Shown in ${destLabel()}. Click to see the page's original.`)
       : `${el.dataset.tzlLocal} — ${destLabel()}`;
   });
 

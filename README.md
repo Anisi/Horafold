@@ -57,6 +57,10 @@ Behavior details:
 - Horafold keeps up with content loaded by AJAX, pagination, and single-page navigation.
 - Switch Horafold off to restore the original text immediately. No reload needed.
 
+## Languages
+
+The popup follows your browser's language and falls back to English. It ships with **English, Persian (فارسی), Arabic (العربية), and Hebrew (עברית)**, with right-to-left layout applied automatically. Translations live in [`_locales/`](_locales/) — see [CONTRIBUTING.md](CONTRIBUTING.md) to add one.
+
 ## Development
 
 ```bash
@@ -66,6 +70,7 @@ npm run build  # produces horafold.zip for the Chrome Web Store
 
 | File | Role |
 |---|---|
+| `_locales/` | UI translations (`en`, `fa`, `ar`, `he`) via `chrome.i18n` |
 | `common.js` | Shared helpers (defaults, host parsing, badge color) used by every context |
 | `calendars.js` | Gregorian ⇄ other calendars, via ICU + a calibrated inverse search |
 | `tz-core.js` | Timezone math and all date/time pattern detection (no DOM) |
@@ -77,6 +82,10 @@ npm run build  # produces horafold.zip for the Chrome Web Store
 
 Horafold makes no network requests and uses no analytics or tracking. Conversion happens locally. The only data it saves is your per-site settings in Chrome Sync.
 
+## Contributing
+
+Contributions are welcome — bug reports, timezone/calendar edge cases, and translations especially. Please read [CONTRIBUTING.md](CONTRIBUTING.md) first, and note that this project follows a [Code of Conduct](CODE_OF_CONDUCT.md). Run `npm test` before opening a pull request.
+
 ## License
 
-MIT
+[MIT](LICENSE) © Sami

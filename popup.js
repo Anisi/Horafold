@@ -1,6 +1,5 @@
 const localTz = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
 const DEFAULTS = TZL.localDefaults();
-const pad = TZL.pad;
 
 // Curated, offset-sorted zone list — a searchable shortlist beats the 400-entry dump.
 const TZLIST = [
@@ -29,9 +28,30 @@ const CALENDARS = [
   ["coptic", "Coptic"],
   ["ethiopic", "Ethiopic"]
 ];
-const CAL_LABEL = Object.fromEntries(CALENDARS.map(([id, l]) => [id, l.split(" /")[0].split(" (")[0]]));
-
 const $ = (id) => document.getElementById(id);
+const t = (key, subs) => chrome.i18n.getMessage(key, subs) || "";
+const UI_LOCALE = t("@@ui_locale") || "en";
+
+// Calendar id -> message key (labels come from _locales, not the CALENDARS list).
+const CAL_MSG = {
+  auto: "calAuto", gregory: "calGregory", persian: "calPersian",
+  "islamic-umalqura": "calIslamicUmalqura", "islamic-civil": "calIslamicCivil",
+  buddhist: "calBuddhist", indian: "calIndian", roc: "calRoc",
+  japanese: "calJapanese", coptic: "calCoptic", ethiopic: "calEthiopic"
+};
+const calLabel = (id) => t(CAL_MSG[id] || "calGregory");
+
+/** Fill static [data-i18n*] text/attributes and set the layout direction. */
+function applyI18n() {
+  document.documentElement.lang = UI_LOCALE.replace("_", "-");
+  document.documentElement.dir = t("@@bidi_dir") || "ltr";
+  $("arrow").textContent = document.documentElement.dir === "rtl" ? "←" : "→";
+  for (const el of document.querySelectorAll("[data-i18n]")) el.textContent = t(el.dataset.i18n);
+  for (const el of document.querySelectorAll("[data-i18n-title]")) el.title = t(el.dataset.i18nTitle);
+  for (const el of document.querySelectorAll("[data-i18n-placeholder]")) el.placeholder = t(el.dataset.i18nPlaceholder);
+  for (const el of document.querySelectorAll("[data-i18n-aria-label]")) el.setAttribute("aria-label", t(el.dataset.i18nAriaLabel));
+}
+
 let host = null;
 let cfg = null;
 let pickerSide = null; // null | "src" | "dst"
@@ -71,16 +91,22 @@ function tzInfo(tz, at = new Date()) {
 
 // Live example: the current moment shown in each zone, refreshed every second.
 const egFmtCache = new Map();
-function egFmt(tz, now) {
-  let f = egFmtCache.get(tz);
+function egFmt(tz, calendar, now) {
+  const key = `${tz}|${calendar}`;
+  let f = egFmtCache.get(key);
   if (!f) {
-    f = new Intl.DateTimeFormat("en-US", {
-      timeZone: tz, month: "short", day: "numeric", hour: "numeric", minute: "2-digit", second: "2-digit"
+    f = new Intl.DateTimeFormat(UI_LOCALE, {
+      timeZone: tz, calendar, month: "short", day: "numeric",
+      hour: "numeric", minute: "2-digit", second: "2-digit"
     });
-    egFmtCache.set(tz, f);
+    egFmtCache.set(key, f);
   }
   return f.format(now);
 }
+
+const numFmt = new Intl.NumberFormat(UI_LOCALE, { useGrouping: false });
+const num2Fmt = new Intl.NumberFormat(UI_LOCALE, { useGrouping: false, minimumIntegerDigits: 2 });
+const calDate = ({ y, mo, d }) => `${numFmt.format(y)}-${num2Fmt.format(mo)}-${num2Fmt.format(d)}`;
 
 /** Mirrors content.js: dates are rewritten when the display or an explicit
  *  source calendar is non-Gregorian, even if the timezones match. */
@@ -95,9 +121,10 @@ function renderExample() {
   const now = new Date();
   if (cfg.tz !== cfg.displayTz) {
     // Live timezone conversion.
+    const srcCal = cfg.sourceCalendar === "auto" ? "gregory" : cfg.sourceCalendar;
     eg.replaceChildren(
-      span("kick", "now"), span("from", egFmt(cfg.tz, now)),
-      span("word", "becomes"), span("to", egFmt(cfg.displayTz, now))
+      span("kick", t("egNow")), span("from", egFmt(cfg.tz, srcCal, now)),
+      span("word", t("egBecomes")), span("to", egFmt(cfg.displayTz, cfg.displayCalendar, now))
     );
   } else if (calConverts()) {
     // Same zone, but a calendar conversion is active — show today in each calendar.
@@ -105,11 +132,11 @@ function renderExample() {
     const a = TZCal.fromGregorian(srcCal, now.getFullYear(), now.getMonth() + 1, now.getDate());
     const b = TZCal.fromGregorian(cfg.displayCalendar, now.getFullYear(), now.getMonth() + 1, now.getDate());
     eg.replaceChildren(
-      span("kick", "today"), span("from", `${a.y}-${pad(a.mo)}-${pad(a.d)}`),
-      span("word", "becomes"), span("to", `${b.y}-${pad(b.mo)}-${pad(b.d)}`)
+      span("kick", t("egToday")), span("from", calDate(a)),
+      span("word", t("egBecomes")), span("to", calDate(b))
     );
   } else {
-    eg.replaceChildren(span("flat", "This page already matches your settings."));
+    eg.replaceChildren(span("flat", t("alreadyMatches")));
   }
 }
 
@@ -131,16 +158,14 @@ function render() {
   const converts = cfg.tz !== cfg.displayTz;
 
   $("srcCity").textContent = src.city;
-  $("srcMeta").textContent = `${src.offset} · ${CAL_LABEL[cfg.sourceCalendar] || "Auto"}`;
+  $("srcMeta").textContent = `${src.offset} · ${calLabel(cfg.sourceCalendar)}`;
   $("dstCity").textContent = dst.city;
-  $("dstMeta").textContent = `${dst.offset} · ${CAL_LABEL[cfg.displayCalendar] || "Gregorian"}`;
-  $("convHead").textContent = converts && calConverts()
-    ? "Dates and times shown your way"
-    : converts
-      ? "Times shown in your timezone"
-      : calConverts()
-        ? "Dates shown in your calendar"
-        : "Page already matches your settings";
+  $("dstMeta").textContent = `${dst.offset} · ${calLabel(cfg.displayCalendar)}`;
+  $("convHead").textContent =
+    converts && calConverts() ? t("headBoth")
+      : converts ? t("headTimes")
+        : calConverts() ? t("headDates")
+          : t("headNone");
 
   renderExample();
 
@@ -152,20 +177,15 @@ function render() {
 function fillPickerCal(side) {
   const sel = $("pickerCal");
   sel.replaceChildren();
-  const prefix = side === "src" ? "Page calendar: " : "Your calendar: ";
-  if (side === "src") {
+  const key = side === "src" ? "pageCalendarLabel" : "yourCalendarLabel";
+  const opt = (value) => {
     const o = document.createElement("option");
-    o.value = "auto";
-    o.textContent = prefix + "Auto-detect";
+    o.value = value;
+    o.textContent = t(key, [calLabel(value)]);
     sel.appendChild(o);
-  }
-  for (const [id, label] of CALENDARS) {
-    if (!TZCal.supported(id)) continue;
-    const o = document.createElement("option");
-    o.value = id;
-    o.textContent = prefix + label;
-    sel.appendChild(o);
-  }
+  };
+  if (side === "src") opt("auto");
+  for (const [id] of CALENDARS) if (TZCal.supported(id)) opt(id);
   sel.value = side === "src" ? cfg.sourceCalendar : cfg.displayCalendar;
 }
 
@@ -183,7 +203,7 @@ function renderPickerList(query) {
   if (!rows.length) {
     const e = document.createElement("div");
     e.className = "picker__empty";
-    e.textContent = "No matching timezone found.";
+    e.textContent = t("noZone");
     list.appendChild(e);
     return;
   }
@@ -196,7 +216,9 @@ function renderPickerList(query) {
     const c = document.createElement("span");
     c.className = "tzrow__c";
     c.append(span("tzrow__city", r.city), span("tzrow__region", r.region || r.id));
-    btn.append(c, span("tzrow__off", r.offset));
+    const off = span("tzrow__off", r.offset);
+    off.dir = "ltr";
+    btn.append(c, off);
     btn.addEventListener("click", () => pickZone(r.id));
     list.appendChild(btn);
   }
@@ -204,7 +226,7 @@ function renderPickerList(query) {
 
 function openPicker(side) {
   pickerSide = side;
-  $("pickerTitle").textContent = side === "src" ? "Page timezone and calendar" : "Your timezone and calendar";
+  $("pickerTitle").textContent = side === "src" ? t("pickerSrcTitle") : t("pickerDstTitle");
   fillPickerCal(side);
   $("pickerSearch").value = "";
   renderPickerList("");
@@ -230,7 +252,7 @@ function pickZone(id) {
 async function load() {
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
   host = TZL.hostOf(tab?.url || "");
-  $("host").textContent = host || "Horafold can't run on this page";
+  $("host").textContent = host || t("popupUnavailable");
 
   const { sites = {}, defaults = {} } = await chrome.storage.sync.get(["sites", "defaults"]);
   cfg = { ...DEFAULTS, ...defaults, enabled: false, ...(sites[host] || {}) };
@@ -270,7 +292,7 @@ async function save() {
   try {
     await chrome.storage.sync.set(next);
   } catch {
-    $("host").textContent = "Couldn't save. Chrome Sync is full.";
+    $("host").textContent = t("saveFull");
     return;
   }
 
@@ -281,6 +303,7 @@ async function save() {
 
 document.addEventListener("DOMContentLoaded", () => {
   segBtns = [...document.querySelectorAll(".seg__btn")];
+  applyI18n();
   load();
   setInterval(renderExample, 1000); // keep the live example ticking
 
