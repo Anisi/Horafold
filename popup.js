@@ -33,7 +33,12 @@ const CALENDARS = [
 ];
 const $ = (id) => document.getElementById(id);
 const t = (key, subs) => chrome.i18n.getMessage(key, subs) || "";
-const UI_LOCALE = t("@@ui_locale") || "en";
+// @@ui_locale comes back underscored (e.g. "en_US"); Intl needs hyphenated
+// BCP-47 tags, so normalize and fall back to "en" if the tag is still invalid.
+const UI_LOCALE = (() => {
+  const raw = (t("@@ui_locale") || "en").replace(/_/g, "-");
+  try { new Intl.DateTimeFormat(raw); return raw; } catch { return "en"; }
+})();
 
 const CAL_MSG = Object.fromEntries([["auto", "calAuto"], ...CALENDARS]);
 const calLabel = (id) => t(CAL_MSG[id] || "calGregory");
