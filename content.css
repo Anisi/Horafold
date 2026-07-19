@@ -1,64 +1,47 @@
-/* Replace mode: converted value shown in place */
+/* Converted values keep the page's own text color, so they stay legible on any
+   background. A bold underline + a small badge is all that marks them. */
 .tzl {
-  background: rgba(164, 174, 209, 0.18) !important;
-  color: #29345f !important;
-  border-bottom: 1px solid rgba(86, 102, 159, 0.76) !important;
-  border-radius: 4px;
-  padding: 0 3px 1px;
-  box-shadow: inset 0 -1px rgba(86, 102, 159, 0.09);
+  color: inherit !important;
+  background: transparent !important;
+  border-bottom: 2px solid currentColor !important;
+  border-radius: 0;
+  padding: 0;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
   cursor: pointer;
   white-space: nowrap;
-  transition: background-color 140ms ease, box-shadow 140ms ease;
 }
 
 .tzl::after {
   content: "";
   display: inline-block;
-  width: 0.52em;
-  height: 0.52em;
+  width: 0.5em;
+  height: 0.5em;
   margin: 0 0.1em 0 0.28em;
   vertical-align: 0.05em;
   border: 1px solid currentColor;
   border-radius: 50%;
-  opacity: 0.68;
+  opacity: 0.6;
 }
 
-.tzl:hover {
-  background: rgba(164, 174, 209, 0.28) !important;
-  box-shadow: 0 1px 0 rgba(86, 102, 159, 0.14);
-}
+/* Neutral, transient hover — never a persistent color that could hide text. */
+.tzl:hover { background: rgba(127, 127, 127, 0.14) !important; }
 
-/* Tooltip mode: page text is untouched, only a subtle hint marker */
+/* Tooltip mode: page text is untouched, only a subtle dotted underline. */
 .tzl.tzl-hint {
-  background: transparent !important;
-  color: inherit !important;
-  border-bottom: 1px dotted rgba(86, 102, 159, 0.9) !important;
-  border-radius: 0;
-  padding: 0;
+  border-bottom: 1px dotted currentColor !important;
   cursor: help;
 }
 
-.tzl.tzl-hint::after {
-  content: "";
-  display: none;
-  margin: 0;
-}
+.tzl.tzl-hint::after { content: ""; display: none; margin: 0; }
+.tzl.tzl-hint:hover { background: rgba(127, 127, 127, 0.1) !important; }
 
-.tzl.tzl-hint:hover {
-  background: rgba(164, 174, 209, 0.16) !important;
-}
-
-/* Flipped to the page's original value */
-.tzl.tzl-original {
-  background: rgba(198, 40, 40, 0.12) !important;
-  color: #b71c1c !important;
-  border-bottom: 1px dashed #c62828 !important;
-}
+/* Flipped back to the page's original value: dashed underline + "orig" badge,
+   same text color as the page. */
+.tzl.tzl-original { border-bottom-style: dashed !important; }
 
 .tzl.tzl-original::after {
-  content: "orig";
+  content: attr(data-tzl-badge);
   width: auto;
   height: auto;
   font-size: 0.65em;
@@ -66,15 +49,5 @@
   margin-left: 3px;
   border: 0;
   border-radius: 0;
-  opacity: 0.8;
-}
-
-@media (prefers-color-scheme: dark) {
-  .tzl {
-    color: #c7cde2 !important;
-    background: rgba(164, 174, 209, 0.17) !important;
-    border-bottom-color: rgba(112, 127, 181, 0.9) !important;
-  }
-  .tzl.tzl-hint { color: inherit !important; }
-  .tzl.tzl-original { color: #ef9a9a !important; }
+  opacity: 0.7;
 }

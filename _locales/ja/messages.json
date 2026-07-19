@@ -1,0 +1,180 @@
+{
+  "appName": {
+    "message": "Horafold"
+  },
+  "appTitle": {
+    "message": "Horafold — タイムゾーン・カレンダー変換"
+  },
+  "appDesc": {
+    "message": "ウェブページの日時を自分のタイムゾーンとカレンダーで表示します。グレゴリオ暦、ジャラーリー暦、ヒジュラ暦などに対応。サイトごとに有効化できます。"
+  },
+  "actionTitle": {
+    "message": "Horafold — このページの日時を変換"
+  },
+  "popupLoading": {
+    "message": "読み込み中…"
+  },
+  "popupUnavailable": {
+    "message": "このページでは Horafold を実行できません"
+  },
+  "switchTitle": {
+    "message": "このサイトの日時を変換"
+  },
+  "headTimes": {
+    "message": "自分のタイムゾーンで時刻を表示"
+  },
+  "headDates": {
+    "message": "自分のカレンダーで日付を表示"
+  },
+  "pageUses": {
+    "message": "ページ側"
+  },
+  "youSee": {
+    "message": "表示側"
+  },
+  "srcTitle": {
+    "message": "ページのタイムゾーンまたはカレンダーを変更"
+  },
+  "dstTitle": {
+    "message": "自分のタイムゾーンまたはカレンダーを変更"
+  },
+  "tip": {
+    "message": "どちらかを選択して、タイムゾーンまたはカレンダーを変更します。"
+  },
+  "egNow": {
+    "message": "現在"
+  },
+  "egToday": {
+    "message": "今日"
+  },
+  "egBecomes": {
+    "message": "変換後"
+  },
+  "alreadyMatches": {
+    "message": "このページはすでに設定と一致しています。"
+  },
+  "pickerSrcTitle": {
+    "message": "ページのタイムゾーンとカレンダー"
+  },
+  "pickerDstTitle": {
+    "message": "自分のタイムゾーンとカレンダー"
+  },
+  "pageCalendarLabel": {
+    "message": "ページのカレンダー：$CAL$",
+    "placeholders": {
+      "cal": {
+        "content": "$1"
+      }
+    }
+  },
+  "yourCalendarLabel": {
+    "message": "自分のカレンダー：$CAL$",
+    "placeholders": {
+      "cal": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchPlaceholder": {
+    "message": "都市名または UTC オフセットを検索（例：+5:30）"
+  },
+  "noZone": {
+    "message": "一致するタイムゾーンが見つかりません。"
+  },
+  "saveFull": {
+    "message": "保存できませんでした。Chrome 同期の容量が上限に達しています。"
+  },
+  "showConversions": {
+    "message": "変換結果の表示"
+  },
+  "modeReplace": {
+    "message": "テキストを置換"
+  },
+  "modeHover": {
+    "message": "ホバー時"
+  },
+  "moreSettings": {
+    "message": "その他の設定"
+  },
+  "howToRead": {
+    "message": "日付の読み方"
+  },
+  "orderAuto": {
+    "message": "自動"
+  },
+  "orderMdy": {
+    "message": "月 / 日 / 年"
+  },
+  "orderDmy": {
+    "message": "日 / 月 / 年"
+  },
+  "useForNew": {
+    "message": "新しいサイトで使用"
+  },
+  "useForNewSub": {
+    "message": "他のサイトもこの設定で開始します。"
+  },
+  "footer": {
+    "message": "トラッキングなし。設定は Chrome 同期に保存されます。"
+  },
+  "calAuto": {
+    "message": "自動検出"
+  },
+  "calGregory": {
+    "message": "グレゴリオ暦"
+  },
+  "calPersian": {
+    "message": "ジャラーリー暦 / 太陽ヒジュラ暦"
+  },
+  "calIslamicUmalqura": {
+    "message": "ヒジュラ暦（ウンム・アルクラー）"
+  },
+  "calIslamicCivil": {
+    "message": "ヒジュラ暦（表形式）"
+  },
+  "calBuddhist": {
+    "message": "仏暦"
+  },
+  "calIndian": {
+    "message": "インド国定暦"
+  },
+  "calRoc": {
+    "message": "民国紀元"
+  },
+  "calJapanese": {
+    "message": "和暦"
+  },
+  "calCoptic": {
+    "message": "コプト暦"
+  },
+  "calEthiopic": {
+    "message": "エチオピア暦"
+  },
+  "headBoth": {
+    "message": "自分の形式で日時を表示"
+  },
+  "headNone": {
+    "message": "ページはすでに設定と一致しています"
+  },
+  "conversionSettings": {
+    "message": "変換設定"
+  },
+  "close": {
+    "message": "閉じる"
+  },
+  "calendar": {
+    "message": "カレンダー"
+  },
+  "shownIn": {
+    "message": "$ZONE$ で表示中。クリックするとページの元の表記を表示します。",
+    "placeholders": {
+      "zone": {
+        "content": "$1"
+      }
+    }
+  },
+  "badgeOrig": {
+    "message": "原文",
+    "description": "Small badge shown when a converted value is flipped back to the page original."
+  }
+}

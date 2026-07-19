@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
-  <title id="title">TimeLens</title>
+  <title id="title">Horafold</title>
   <desc id="desc">Three intersecting lens planes forming a time aperture</desc>
   <rect x="4" y="4" width="120" height="120" rx="25" fill="#0B1716"/>
   <path d="M65 26C37 21 17 40 17 64s20 43 48 38C49 91 40 78 38 64c2-14 11-27 27-38Z" fill="#71E3B3"/>

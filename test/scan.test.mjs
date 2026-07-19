@@ -100,6 +100,49 @@ check(
   "2023/08/21 19:30"
 );
 
+console.log("\ndestination timezone (displayTz)");
+// Machine tz is Europe/Berlin (see header). Source Shanghai, show in Tokyo:
+// 20:00 Shanghai = 21:00 Tokyo, NOT 14:00 Berlin.
+check("displayTz overrides machine zone", run("2026-07-19 20:00", { displayTz: "Asia/Tokyo" }), "2026-07-19 21:00");
+check("displayTz same as source is a no-op", run("2026-07-19 20:00", { tz: "Asia/Tokyo", displayTz: "Asia/Tokyo" }), "");
+// In Tokyo both ends land on Jul 20, so no (+1) — the range crosses midnight in Shanghai, not Tokyo.
+check("displayTz shifts the rendered date too", run("2026/07/19 23:00-01:30", { displayTz: "Asia/Tokyo" }), "2026/07/20 00:00-02:30");
+check("displayTz unset falls back to machine", run("2026-07-19 20:00"), "2026-07-19 14:00");
+
+console.log("\nISO offset vs hyphenated range");
+// Space + "-HH:MM" with no seconds → a range, not an offset (Shanghai -> Berlin, -6h).
+check("space hyphen range not offset", run("2026-07-19 10:00-12:00"), "2026-07-19 04:00-06:00");
+check("business-hours range not offset", run("2026-07-19 09:00-17:00"), "2026-07-19 03:00-11:00");
+// Real ISO offsets still convert from their offset (ignoring the source tz).
+check("space minus offset with seconds", run("2026-07-19 10:00:00-05:00"), "2026-07-19 17:00:00");
+check("T-separated offset", run("2026-07-19T10:00-05:00"), "2026-07-19 17:00");
+check("plus offset", run("2026-07-19 10:00:00+08:00"), "2026-07-19 04:00:00");
+check("Z still converts", run("2026-07-19T12:00:00Z"), "2026-07-19 14:00:00");
+
+console.log("\nbare dates (calendar-only, no time)");
+const bd = (text, over = {}) => run(text, { convertDates: true, ...over });
+check("iso date -> jalali", bd("2026-07-15", { displayCalendar: "persian" }), "1405-04-24");
+check("iso date -> hijri", bd("2026-07-15", { displayCalendar: "islamic-umalqura" }), "1448-02-01");
+check("name date -> jalali", bd("July 15, 2026", { displayCalendar: "persian" }), "24 تیر 1405");
+check("jalali date -> gregorian", bd("1405/04/24", { sourceCalendar: "persian", displayCalendar: "gregory" }), "2026/07/15");
+check("no-year date left alone", bd("07-15", { displayCalendar: "persian" }), "");
+check("gregory->gregory is a no-op", bd("2026-07-15", { displayCalendar: "gregory" }), "");
+check("impossible bare date left alone", bd("2026-02-31", { displayCalendar: "persian" }), "");
+check("off without convertDates flag", run("2026-07-15", { displayCalendar: "persian" }), "");
+check("date+time not double-counted", bd("2026-07-15 20:00", { displayCalendar: "persian" }), "1405-04-24 14:00");
+// code-review: bare-date pass must not eat IPs / version numbers / dotted runs
+check("ip address left alone", bd("Visit 192.168.1.1 now", { displayCalendar: "persian" }), "");
+check("version number left alone", bd("release 2020.1.15", { displayCalendar: "persian" }), "");
+check("dotted date left alone", bd("2026.07.19", { displayCalendar: "persian" }), "");
+check("slash bare date still converts", bd("2026/07/15", { displayCalendar: "persian" }), "1405/04/24");
+// code-review: a rejected date must block its span, not leak the bare time to step 3
+check("impossible jalali date+time left alone", bd("1404/07/31 10:00", { sourceCalendar: "persian", displayCalendar: "gregory" }), "");
+check("out-of-range day+time left alone", run("2026-05-35 10:00"), "");
+check("out-of-range month+time left alone", run("2026-14-05 10:00"), "");
+// code-review: malformed time must block the whole span, not convert the date half
+// ("/" avoids the separate ISO-offset false-match that a hyphen date triggers)
+check("bad-time span fully left alone", bd("2026/07/19 10:00-12:00:70", { displayCalendar: "persian" }), "");
+
 console.log("\ncalendar round-trips");
 // Deterministic: evenly-spaced days across a 60-year window, so a failure is
 // reproducible and names the offending date (was unseeded Math.random()).
@@ -120,6 +163,30 @@ for (const cal of ["persian", "islamic-umalqura", "indian"]) {
     }
   }
   check(`${cal} round-trip (${SAMPLES} dates${firstBad ? ", first bad " + firstBad : ""})`, bad, 0);
+}
+
+console.log("\nlocales");
+const localeRoot = path.join(root, "_locales");
+const localeFiles = fs.readdirSync(localeRoot)
+  .map((locale) => [locale, path.join(localeRoot, locale, "messages.json")])
+  .filter(([, file]) => fs.existsSync(file));
+const englishMessages = JSON.parse(fs.readFileSync(path.join(localeRoot, "en", "messages.json"), "utf8"));
+const englishKeys = Object.keys(englishMessages).sort();
+const tokens = (message) => [...message.matchAll(/\$[A-Z][A-Z0-9_]*\$/g)].map((match) => match[0]).sort();
+const placeholders = (entry) => Object.entries(entry.placeholders || {})
+  .map(([name, value]) => `${name}:${value.content}`)
+  .sort();
+
+for (const [locale, file] of localeFiles) {
+  const messages = JSON.parse(fs.readFileSync(file, "utf8"));
+  check(`${locale} has every message key`, Object.keys(messages).sort().join("|"), englishKeys.join("|"));
+  const invalid = englishKeys.filter((key) =>
+    typeof messages[key]?.message !== "string" ||
+    !messages[key].message.trim() ||
+    tokens(messages[key].message).join("|") !== tokens(englishMessages[key].message).join("|") ||
+    placeholders(messages[key]).join("|") !== placeholders(englishMessages[key]).join("|")
+  );
+  check(`${locale} messages and placeholders are valid`, invalid.join("|"), "");
 }
 
 console.log(failed ? `\n${failed} test(s) failed` : "\nall tests passed");

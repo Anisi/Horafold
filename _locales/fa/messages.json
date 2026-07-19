@@ -1,0 +1,180 @@
+{
+  "appName": {
+    "message": "Horafold"
+  },
+  "appTitle": {
+    "message": "Horafold — مبدّل منطقهٔ زمانی و تقویم"
+  },
+  "appDesc": {
+    "message": "تاریخ و زمان وب را در منطقهٔ زمانی و تقویم خود ببینید. پشتیبانی از میلادی، جلالی، هجری و تقویم‌های دیگر. فعال‌سازی برای هر سایت."
+  },
+  "actionTitle": {
+    "message": "Horafold — تبدیل تاریخ و زمانِ این صفحه"
+  },
+  "popupLoading": {
+    "message": "در حال بارگذاری…"
+  },
+  "popupUnavailable": {
+    "message": "Horafold روی این صفحه اجرا نمی‌شود"
+  },
+  "switchTitle": {
+    "message": "تبدیل تاریخ و زمان در این سایت"
+  },
+  "headTimes": {
+    "message": "زمان‌ها به وقت منطقهٔ شما"
+  },
+  "headDates": {
+    "message": "تاریخ‌ها در تقویم شما"
+  },
+  "pageUses": {
+    "message": "در صفحه"
+  },
+  "youSee": {
+    "message": "برای شما"
+  },
+  "srcTitle": {
+    "message": "تغییر منطقهٔ زمانی یا تقویم صفحه"
+  },
+  "dstTitle": {
+    "message": "تغییر منطقهٔ زمانی یا تقویم شما"
+  },
+  "tip": {
+    "message": "برای تغییر منطقهٔ زمانی یا تقویم، یکی از دو طرف را انتخاب کنید."
+  },
+  "egNow": {
+    "message": "اکنون"
+  },
+  "egToday": {
+    "message": "امروز"
+  },
+  "egBecomes": {
+    "message": "می‌شود"
+  },
+  "alreadyMatches": {
+    "message": "این صفحه با تنظیمات شما هم‌خوان است."
+  },
+  "pickerSrcTitle": {
+    "message": "منطقهٔ زمانی و تقویم صفحه"
+  },
+  "pickerDstTitle": {
+    "message": "منطقهٔ زمانی و تقویم شما"
+  },
+  "pageCalendarLabel": {
+    "message": "تقویم صفحه: $CAL$",
+    "placeholders": {
+      "cal": {
+        "content": "$1"
+      }
+    }
+  },
+  "yourCalendarLabel": {
+    "message": "تقویم شما: $CAL$",
+    "placeholders": {
+      "cal": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchPlaceholder": {
+    "message": "جستجوی شهر یا اختلاف ساعت (مثلاً ‎+5:30)"
+  },
+  "noZone": {
+    "message": "منطقهٔ زمانی مطابقی پیدا نشد."
+  },
+  "saveFull": {
+    "message": "ذخیره نشد. فضای همگام‌سازی کروم پر است."
+  },
+  "showConversions": {
+    "message": "نمایش تبدیل‌ها"
+  },
+  "modeReplace": {
+    "message": "جایگزینی متن"
+  },
+  "modeHover": {
+    "message": "با اشاره"
+  },
+  "moreSettings": {
+    "message": "تنظیمات بیشتر"
+  },
+  "howToRead": {
+    "message": "نحوهٔ خواندن"
+  },
+  "orderAuto": {
+    "message": "خودکار"
+  },
+  "orderMdy": {
+    "message": "ماه / روز / سال"
+  },
+  "orderDmy": {
+    "message": "روز / ماه / سال"
+  },
+  "useForNew": {
+    "message": "برای سایت‌های جدید"
+  },
+  "useForNewSub": {
+    "message": "سایت‌های دیگر را با این تنظیمات شروع کنید."
+  },
+  "footer": {
+    "message": "بدون ردیابی. تنظیمات با همگام‌سازی کروم ذخیره می‌شوند."
+  },
+  "calAuto": {
+    "message": "تشخیص خودکار"
+  },
+  "calGregory": {
+    "message": "میلادی"
+  },
+  "calPersian": {
+    "message": "جلالی / هجری شمسی"
+  },
+  "calIslamicUmalqura": {
+    "message": "هجری قمری (ام‌القری)"
+  },
+  "calIslamicCivil": {
+    "message": "هجری قمری (جدولی)"
+  },
+  "calBuddhist": {
+    "message": "بودایی"
+  },
+  "calIndian": {
+    "message": "ملی هند"
+  },
+  "calRoc": {
+    "message": "مینگو (جمهوری چین)"
+  },
+  "calJapanese": {
+    "message": "ژاپنی"
+  },
+  "calCoptic": {
+    "message": "قبطی"
+  },
+  "calEthiopic": {
+    "message": "اتیوپیایی"
+  },
+  "headBoth": {
+    "message": "تاریخ و زمان به‌شکل دلخواه شما"
+  },
+  "headNone": {
+    "message": "این صفحه با تنظیمات شما هم‌خوان است"
+  },
+  "conversionSettings": {
+    "message": "تنظیمات تبدیل"
+  },
+  "close": {
+    "message": "بستن"
+  },
+  "calendar": {
+    "message": "تقویم"
+  },
+  "shownIn": {
+    "message": "نمایش به وقت $ZONE$. برای دیدن متن اصلی صفحه کلیک کنید.",
+    "placeholders": {
+      "zone": {
+        "content": "$1"
+      }
+    }
+  },
+  "badgeOrig": {
+    "message": "اصل",
+    "description": "Small badge shown when a converted value is flipped back to the page original."
+  }
+}

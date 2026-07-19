@@ -1,24 +1,26 @@
-# TimeLens
+# Horafold
 
-Chrome extension that rewrites dates and times on **any** web page into your timezone and your calendar system — Gregorian, Jalali (Solar Hijri), Hijri and others. Off by default; you enable it per site.
+**See dates and times in the timezone and calendar you use.**
+
+Horafold is a private Chrome extension that converts dates and times directly on any webpage. Set the timezone and calendar a site uses, then choose how you want to see them. Horafold stays off until you enable it for a site.
 
 ## Install (unpacked)
 
 1. `chrome://extensions` → enable **Developer mode**
 2. **Load unpacked** → select this folder
-3. Open a site, click the TimeLens icon, tick **Convert times on this site**
+3. Open a webpage, click the Horafold icon, and switch it on for that site
 
-## Per-site settings
+## Make each site local to you
 
-| Setting | What it does |
+| Setting | What you control |
 |---|---|
-| **Page is written in** | Source timezone + source calendar (`Auto-detect` reads years 1200–1600 as Jalali) |
-| **Show times as** | Display calendar — Gregorian, Jalali, Hijri (Umm al-Qura / civil), Buddhist, Indian, Minguo, Coptic, Ethiopic… whatever your Chrome's ICU supports |
-| **Display** | *Replace times on the page*, or *Keep page text and show the converted value on hover* |
-| **Ambiguous numeric dates** | How to read `1/7/2026` — auto, MM/DD/YYYY, or DD/MM/YYYY |
-| **Use as defaults for new sites** | Seeds the settings for the next site you enable |
+| **Page uses** | The webpage's timezone and calendar. Auto-detect treats years from 1200–1600 as Jalali. |
+| **You see** | The timezone and calendar Horafold converts to: Gregorian, Jalali, Hijri, Buddhist, Indian, Minguo, Coptic, Ethiopic, and more. |
+| **Show conversions** | Replace the original text, or leave it in place and show the conversion on hover. |
+| **How to read 1/7/2026** | Choose automatic, month/day/year, or day/month/year for ambiguous numeric dates. |
+| **Use for new sites** | Start the next site with the same settings. |
 
-Settings live in `chrome.storage.sync`, so they follow your Chrome profile.
+Settings sync through your Chrome profile.
 
 ## What it detects
 
@@ -48,22 +50,27 @@ Behavior details:
 - If the conversion produces the same string, nothing is touched.
 - Skipped: `script`, `style`, `input`, `textarea`, `code`, `pre`, contenteditable, and anything under `[data-tzl-skip]`.
 
-## On the page
+## Choose how conversions appear
 
-- **Replace mode** — converted values are highlighted in emerald with a small clock marker. Click one to flip it to the page's original (red, `orig`); click again to flip back.
-- **Hover mode** — page text is left alone, with a dotted underline; hovering shows the converted value in a tooltip.
-- A MutationObserver keeps up with AJAX, pagination and SPA navigation.
-- Toggling a site off restores the original text immediately, no reload.
+- **Replace text** highlights converted values with a small clock marker. Select one to see the page's original, then select it again to switch back.
+- **On hover** leaves the page text in place and underlines it. Hover to see the converted value.
+- Horafold keeps up with content loaded by AJAX, pagination, and single-page navigation.
+- Switch Horafold off to restore the original text immediately. No reload needed.
+
+## Languages
+
+The popup follows your browser's language and falls back to English. It ships with **English, Persian (فارسی), Arabic (العربية), Hebrew (עברית), Brazilian and European Portuguese (Português), Spanish (Español), French (Français), German (Deutsch), Simplified Chinese (简体中文), and Japanese (日本語)**, with right-to-left layout applied automatically. Translations live in [`_locales/`](_locales/) — see [CONTRIBUTING.md](CONTRIBUTING.md) to add one.
 
 ## Development
 
 ```bash
 npm test     # pure-logic tests: parsing, timezone math, calendar round-trips
-npm run build  # produces timelens.zip for the Chrome Web Store
+npm run build  # produces horafold.zip for the Chrome Web Store
 ```
 
 | File | Role |
 |---|---|
+| `_locales/` | UI translations (`en`, `fa`, `ar`, `he`, `pt_BR`, `pt_PT`, `es`, `fr`, `de`, `zh_CN`, `ja`) via `chrome.i18n` |
 | `common.js` | Shared helpers (defaults, host parsing, badge color) used by every context |
 | `calendars.js` | Gregorian ⇄ other calendars, via ICU + a calibrated inverse search |
 | `tz-core.js` | Timezone math and all date/time pattern detection (no DOM) |
@@ -73,8 +80,12 @@ npm run build  # produces timelens.zip for the Chrome Web Store
 
 ## Privacy
 
-No network requests, no analytics, no data collection. Everything runs locally; the only stored data is your per-site preferences in Chrome sync storage.
+Horafold makes no network requests and uses no analytics or tracking. Conversion happens locally. The only data it saves is your per-site settings in Chrome Sync.
+
+## Contributing
+
+Contributions are welcome — bug reports, timezone/calendar edge cases, and translations especially. Please read [CONTRIBUTING.md](CONTRIBUTING.md) first, and note that this project follows a [Code of Conduct](CODE_OF_CONDUCT.md). Run `npm test` before opening a pull request.
 
 ## License
 
-MIT
+[MIT](LICENSE) © Sami

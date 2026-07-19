@@ -1,8 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "TimeLens — Timezone & Calendar Rewriter",
+  "default_locale": "en",
+  "name": "__MSG_appTitle__",
   "version": "1.0.0",
-  "description": "Rewrites dates and times on any page into your timezone and calendar (Gregorian, Jalali, Hijri and more). Enable per site.",
+  "description": "__MSG_appDesc__",
   "minimum_chrome_version": "99",
   "permissions": ["storage"],
   "host_permissions": ["<all_urls>"],
@@ -13,7 +14,7 @@
     "128": "icons/icon128.png"
   },
   "action": {
-    "default_title": "TimeLens",
+    "default_title": "__MSG_actionTitle__",
     "default_popup": "popup.html",
     "default_icon": {
       "16": "icons/icon16.png",

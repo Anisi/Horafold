@@ -170,8 +170,29 @@
       }
     );
 
-    COMPILED = patterns.map((p) => ({ ...p, re: new RegExp(`${p.src}${DATE_TIME_SEP}${TIME_RANGE}`, "gi") }));
+    // `re` matches date + time; `reDate` matches a bare date (no time), bounded
+    // on the right so it can't grab digits that belong to a longer number.
+    COMPILED = patterns.map((p) => ({
+      ...p,
+      re: new RegExp(`${p.src}${DATE_TIME_SEP}${TIME_RANGE}`, "gi"),
+      reDate: new RegExp(`${p.src}(?!\\d)`, "gi")
+    }));
+
+    // Cheap prefilter so the DOM layer can skip nodes with no date-like text.
+    const monthAlt = nameSets.flatMap((s) => [...s.map.keys()]).map(esc).join("|");
+    RE_DATE_HINT = new RegExp(
+      `\\d{1,4}[-/.]\\d{1,2}[-/.]\\d{1,4}|\\d{3,4}\\s*年|(?:${monthAlt})\\.?\\s*\\d|\\d(?:st|nd|rd|th)?\\s+(?:${monthAlt})`,
+      "iu"
+    );
     return COMPILED;
+  }
+
+  let RE_DATE_HINT = null;
+
+  /** Might `text` (already digit-normalized) contain a convertible date? */
+  function hasDate(text) {
+    if (!COMPILED) buildPatterns();
+    return RE_DATE_HINT.test(text);
   }
 
   /** Current year in a given calendar, for date strings that omit the year. */
@@ -193,8 +214,10 @@
     return "gregory";
   }
 
+  // Group 4 captures the T/space separator so the scan can tell a real ISO
+  // offset from a hyphenated time range (see step 1).
   const RE_ISO_OFFSET =
-    /(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})(?::(\d{2}))?(?:\.\d+)?\s*(Z|[+-]\d{2}:?\d{2})/g;
+    /(\d{4})-(\d{2})-(\d{2})([T ])(\d{2}):(\d{2})(?::(\d{2}))?(?:\.\d+)?\s*(Z|[+-]\d{2}:?\d{2})/g;
   const RE_TIME_ONLY = new RegExp(`(?<![\\d:：])${TIME_RANGE}`, "g");
 
   const validTime = (h, mi, s) => h >= 0 && h <= 24 && mi >= 0 && mi <= 59 && (s === undefined || s <= 59);
@@ -228,10 +251,11 @@
 
   // --- Formatting -----------------------------------------------------------
 
-  /** Render the converted date in the display calendar, keeping the original layout. */
-  function fmtDate(dt, info, ctx) {
+  /** Render a Gregorian y/m/d in the display calendar, keeping the original
+   *  layout. Takes literal parts (never a Date) so no local-time read shifts it. */
+  function fmtDateParts(gy, gmo, gd, info, ctx) {
     const cal = ctx.displayCalendar || "gregory";
-    const c = TZCal.fromGregorian(cal, dt.getFullYear(), dt.getMonth() + 1, dt.getDate());
+    const c = TZCal.fromGregorian(cal, gy, gmo, gd);
     const y = c.y, mo = c.mo, d = c.d;
     const sep = info.sep || "-";
     const locale = cal === info.cal ? info.locale : undefined;
@@ -258,11 +282,38 @@
     }
   }
 
+  // --- Wall-clock in the display zone --------------------------------------
+
+  const MACHINE_TZ = (() => {
+    try { return Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC"; } catch { return "UTC"; }
+  })();
+
+  const zonePartsCache = new Map();
+  function zonePartsFmt(tz) {
+    let f = zonePartsCache.get(tz);
+    if (!f) {
+      f = new Intl.DateTimeFormat("en-US", {
+        timeZone: tz, hour12: false, year: "numeric", month: "2-digit",
+        day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit"
+      });
+      zonePartsCache.set(tz, f);
+    }
+    return f;
+  }
+
+  /** Wall-clock fields of an instant read in `tz`. Defaults to the machine zone,
+   *  so with no displayTz set the result matches the old local getters. */
+  function zoneParts(instant, tz) {
+    const p = {};
+    for (const x of zonePartsFmt(tz || MACHINE_TZ).formatToParts(instant)) p[x.type] = x.value;
+    return { y: +p.year, mo: +p.month, d: +p.day, h: +p.hour % 24, mi: +p.minute, s: +p.second };
+  }
+
   /** force12: render 12-hour AM/PM even without an explicit marker, so a range
    *  where only one side carried AM/PM doesn't come out in mixed notation. */
-  function fmtTime(dt, t, force12) {
-    const h = dt.getHours();
-    const body = (hh) => `${hh}:${pad(dt.getMinutes())}` + (t.hasSec ? `:${pad(dt.getSeconds())}` : "");
+  function fmtTime(parts, t, force12) {
+    const h = parts.h;
+    const body = (hh) => `${hh}:${pad(parts.mi)}` + (t.hasSec ? `:${pad(parts.s)}` : "");
     const h12 = h % 12 === 0 ? 12 : h % 12;
     if (t.word && /[؀-ۿ]/.test(t.word)) {
       const w = h < 5 ? "بامداد" : h < 12 ? "صبح" : h < 13 ? "ظهر" : h < 19 ? "بعدازظهر" : "شب";
@@ -276,8 +327,9 @@
     return body(pad(h));
   }
 
-  const dayDelta = (dt, y, mo, d) =>
-    Math.round((Date.UTC(dt.getFullYear(), dt.getMonth(), dt.getDate()) - Date.UTC(y, mo - 1, d)) / 86400000);
+  /** Whole-day difference between two {y,mo,d} parts (a minus b), for the (+1) marker. */
+  const dateDeltaDays = (a, b) =>
+    Math.round((Date.UTC(a.y, a.mo - 1, a.d) - Date.UTC(b.y, b.mo - 1, b.d)) / 86400000);
 
   /** Calendar day after y/mo/d (Gregorian), for range ends that cross midnight. */
   const nextDay = (y, mo, d) => {
@@ -288,7 +340,8 @@
   // --- Scan -----------------------------------------------------------------
 
   /**
-   * ctx: { tz, dateOrder, year, contextDate, sourceCalendar, displayCalendar, autoNonGregorian }
+   * ctx: { tz, dateOrder, year, contextDate, sourceCalendar, displayCalendar,
+   *        autoNonGregorian, convertDates, displayTz }  — displayTz defaults to the machine zone.
    * Returns [{ start, end, orig, text }] indexed against the ORIGINAL string.
    */
   function scan(rawText, ctx) {
@@ -311,12 +364,19 @@
 
     let m;
 
-    // 1) ISO strings carrying their own offset
+    // 1) ISO strings carrying their own offset. "YYYY-MM-DD HH:MM-HH:MM" is
+    // ambiguous — the trailing "-HH:MM" could be an offset or a range end — so
+    // only trust it as an offset when it's Z, uses the T separator, is a "+"
+    // offset (ranges never use "+"), or the time has seconds. Otherwise let it
+    // fall through to step 2 and be read as a range.
     RE_ISO_OFFSET.lastIndex = 0;
     while ((m = RE_ISO_OFFSET.exec(text))) {
+      const sep = m[4], hasSec = m[7] !== undefined, off = m[8];
+      if (!(off === "Z" || sep === "T" || off[0] === "+" || hasSec)) continue;
       const dt = new Date(m[0].replace(" ", "T"));
       if (isNaN(dt)) continue;
-      push(m, `${fmtDate(dt, { kind: "ymd", sep: "-", hasYear: true }, ctx)} ${fmtTime(dt, { hasSec: m[6] !== undefined })}`);
+      const dp = zoneParts(dt, ctx.displayTz);
+      push(m, `${fmtDateParts(dp.y, dp.mo, dp.d, { kind: "ymd", sep: "-", hasYear: true }, ctx)} ${fmtTime(dp, { hasSec })}`);
     }
 
     // 2) date + time
@@ -325,40 +385,91 @@
       while ((m = p.re.exec(text))) {
         if (overlaps(m.index, m.index + m[0].length)) continue;
         const g = m.slice(1);
+        // Any recognized date+time we then reject must reserve its whole span,
+        // so step 3 can't convert the bare time in isolation and pair it with
+        // the rejected date.
+        const claim = () => blocked.push({ start: m.index, end: m.index + m[0].length });
         let info;
         try {
           info = p.parse(g.slice(0, p.n), ctx);
         } catch {
+          claim();
           continue;
         }
-        if (!info || !info.mo || info.mo < 1 || info.mo > 13 || info.d < 1 || info.d > 31) continue;
+        if (!info || !info.mo || info.mo < 1 || info.mo > 13 || info.d < 1 || info.d > 31) {
+          claim();
+          continue;
+        }
         const times = readTime(g, p.n);
-        if (!times) continue;
+        // Malformed time, e.g. 24:00, 12:00:70.
+        if (!times) {
+          claim();
+          continue;
+        }
 
+        // Impossible source date (e.g. Jalali Mehr 31, Feb 31): toGregorian
+        // returns null for non-Gregorian, and Date.UTC would silently roll a
+        // Gregorian overflow into a real but wrong date.
         const gd = TZCal.toGregorian(info.cal || "gregory", info.y, info.mo, info.d);
-        if (!gd) continue;
-        // Reject impossible dates (e.g. Feb 31, month 13): Date.UTC would
-        // otherwise silently roll them over into a real but wrong date.
+        if (!gd) {
+          claim();
+          continue;
+        }
         const chk = new Date(Date.UTC(gd.y, gd.mo - 1, gd.d));
         if (chk.getUTCFullYear() !== gd.y || chk.getUTCMonth() + 1 !== gd.mo || chk.getUTCDate() !== gd.d) {
-          blocked.push({ start: m.index, end: m.index + m[0].length });
+          claim();
           continue;
         }
 
         const both12 = !!(times.b && (times.a.ap || times.b.ap));
         const start = zonedToDate(gd.y, gd.mo, gd.d, times.a.h, times.a.mi, times.a.s || 0, ctx.tz);
-        let rep = `${fmtDate(start, info, ctx)} ${fmtTime(start, times.a, both12)}`;
+        const sp = zoneParts(start, ctx.displayTz);
+        let rep = `${fmtDateParts(sp.y, sp.mo, sp.d, info, ctx)} ${fmtTime(sp, times.a, both12)}`;
         if (times.b) {
           let end = zonedToDate(gd.y, gd.mo, gd.d, times.b.h, times.b.mi, times.b.s || 0, ctx.tz);
           if (end < start) {
             const nx = nextDay(gd.y, gd.mo, gd.d);
             end = zonedToDate(nx.y, nx.mo, nx.d, times.b.h, times.b.mi, times.b.s || 0, ctx.tz);
           }
-          rep += `-${fmtTime(end, times.b, both12)}`;
-          const dd = dayDelta(end, start.getFullYear(), start.getMonth() + 1, start.getDate());
+          const ep = zoneParts(end, ctx.displayTz);
+          rep += `-${fmtTime(ep, times.b, both12)}`;
+          const dd = dateDeltaDays(ep, sp);
           if (dd) rep += ` (+${dd})`;
         }
         push(m, rep);
+      }
+    }
+
+    // 2b) bare dates (no time) — calendar conversion only. A date carries no
+    // instant, so there is no timezone shift; opt-in via ctx.convertDates.
+    // Skip entirely on nodes with no date-like text (e.g. pure times).
+    if (ctx.convertDates && RE_DATE_HINT && RE_DATE_HINT.test(text)) {
+      for (const p of patterns) {
+        p.reDate.lastIndex = 0;
+        while ((m = p.reDate.exec(text))) {
+          const end = m.index + m[0].length;
+          if (overlaps(m.index, end)) continue;
+          const g = m.slice(1);
+          let info;
+          try {
+            info = p.parse(g.slice(0, p.n), ctx);
+          } catch {
+            continue;
+          }
+          // Require a year: a bare "7/19" is ambiguous and usually not a date.
+          // Reject "." separators: dotted numeric runs are almost always version
+          // strings or IP addresses (192.168.1.1, 2020.1.15), not dates.
+          if (!info || !info.hasYear || info.sep === "." ||
+            !info.mo || info.mo < 1 || info.mo > 13 || info.d < 1 || info.d > 31) continue;
+          const gd = TZCal.toGregorian(info.cal || "gregory", info.y, info.mo, info.d);
+          if (!gd) continue;
+          const chk = new Date(Date.UTC(gd.y, gd.mo - 1, gd.d));
+          if (chk.getUTCFullYear() !== gd.y || chk.getUTCMonth() + 1 !== gd.mo || chk.getUTCDate() !== gd.d) {
+            blocked.push({ start: m.index, end });
+            continue;
+          }
+          push(m, fmtDateParts(gd.y, gd.mo, gd.d, info, ctx));
+        }
       }
     }
 
@@ -375,16 +486,17 @@
       const both12 = !!(times.b && (times.a.ap || times.b.ap));
       const anchor = ctx.contextDate || nowParts(ctx.tz);
       const start = zonedToDate(anchor.y, anchor.mo, anchor.d, times.a.h, times.a.mi, times.a.s || 0, ctx.tz);
-      let rep = fmtTime(start, times.a, both12);
+      const sp = zoneParts(start, ctx.displayTz);
+      let rep = fmtTime(sp, times.a, both12);
       if (times.b) {
         let end = zonedToDate(anchor.y, anchor.mo, anchor.d, times.b.h, times.b.mi, times.b.s || 0, ctx.tz);
         if (end < start) {
           const nx = nextDay(anchor.y, anchor.mo, anchor.d);
           end = zonedToDate(nx.y, nx.mo, nx.d, times.b.h, times.b.mi, times.b.s || 0, ctx.tz);
         }
-        rep += `-${fmtTime(end, times.b, both12)}`;
+        rep += `-${fmtTime(zoneParts(end, ctx.displayTz), times.b, both12)}`;
       }
-      const dd = dayDelta(start, anchor.y, anchor.mo, anchor.d);
+      const dd = dateDeltaDays(sp, anchor);
       if (dd) rep += dd > 0 ? ` (+${dd})` : ` (${dd})`;
       push(m, rep);
     }
@@ -400,5 +512,5 @@
     return { y: +p.year, mo: +p.month, d: +p.day };
   }
 
-  root.TZCore = { scan, zonedToDate, zoneOffset, nowParts, normalizeDigits };
+  root.TZCore = { scan, hasDate, zonedToDate, zoneParts, zoneOffset, nowParts, normalizeDigits };
 })(typeof globalThis !== "undefined" ? globalThis : this);

@@ -1,0 +1,187 @@
+{
+  "appName": {
+    "message": "Horafold",
+    "description": "Extension brand name."
+  },
+  "appTitle": {
+    "message": "Horafold — Timezone & Calendar Converter",
+    "description": "Full extension name shown in the store and extensions page."
+  },
+  "appDesc": {
+    "message": "See webpage dates and times in your timezone and calendar. Supports Gregorian, Jalali, Hijri, and more. Enable it per site.",
+    "description": "Store description."
+  },
+  "actionTitle": {
+    "message": "Horafold — Convert this page’s dates and times",
+    "description": "Toolbar button tooltip."
+  },
+  "popupLoading": {
+    "message": "Loading…"
+  },
+  "popupUnavailable": {
+    "message": "Horafold can’t run on this page"
+  },
+  "switchTitle": {
+    "message": "Convert dates and times on this site"
+  },
+  "headTimes": {
+    "message": "Times shown in your timezone"
+  },
+  "headDates": {
+    "message": "Dates shown in your calendar"
+  },
+  "pageUses": {
+    "message": "Page uses"
+  },
+  "youSee": {
+    "message": "You see"
+  },
+  "srcTitle": {
+    "message": "Change the page’s timezone or calendar"
+  },
+  "dstTitle": {
+    "message": "Change your timezone or calendar"
+  },
+  "tip": {
+    "message": "Select either side to change its timezone or calendar."
+  },
+  "egNow": {
+    "message": "now"
+  },
+  "egToday": {
+    "message": "today"
+  },
+  "egBecomes": {
+    "message": "becomes"
+  },
+  "alreadyMatches": {
+    "message": "This page already matches your settings."
+  },
+  "pickerSrcTitle": {
+    "message": "Page timezone and calendar"
+  },
+  "pickerDstTitle": {
+    "message": "Your timezone and calendar"
+  },
+  "pageCalendarLabel": {
+    "message": "Page calendar: $CAL$",
+    "placeholders": {
+      "cal": {
+        "content": "$1",
+        "example": "Gregorian"
+      }
+    }
+  },
+  "yourCalendarLabel": {
+    "message": "Your calendar: $CAL$",
+    "placeholders": {
+      "cal": {
+        "content": "$1",
+        "example": "Gregorian"
+      }
+    }
+  },
+  "searchPlaceholder": {
+    "message": "Search city or UTC offset (for example, +5:30)"
+  },
+  "noZone": {
+    "message": "No matching timezone found."
+  },
+  "saveFull": {
+    "message": "Couldn’t save. Chrome Sync is full."
+  },
+  "showConversions": {
+    "message": "Show conversions"
+  },
+  "modeReplace": {
+    "message": "Replace text"
+  },
+  "modeHover": {
+    "message": "On hover"
+  },
+  "moreSettings": {
+    "message": "More settings"
+  },
+  "howToRead": {
+    "message": "How to read"
+  },
+  "orderAuto": {
+    "message": "Automatic"
+  },
+  "orderMdy": {
+    "message": "Month / Day / Year"
+  },
+  "orderDmy": {
+    "message": "Day / Month / Year"
+  },
+  "useForNew": {
+    "message": "Use for new sites"
+  },
+  "useForNewSub": {
+    "message": "Start other sites with these settings."
+  },
+  "footer": {
+    "message": "No tracking. Settings saved with Chrome Sync."
+  },
+  "calAuto": {
+    "message": "Auto-detect"
+  },
+  "calGregory": {
+    "message": "Gregorian"
+  },
+  "calPersian": {
+    "message": "Jalali / Solar Hijri"
+  },
+  "calIslamicUmalqura": {
+    "message": "Hijri (Umm al-Qura)"
+  },
+  "calIslamicCivil": {
+    "message": "Hijri (tabular)"
+  },
+  "calBuddhist": {
+    "message": "Buddhist"
+  },
+  "calIndian": {
+    "message": "Indian national"
+  },
+  "calRoc": {
+    "message": "Minguo (ROC)"
+  },
+  "calJapanese": {
+    "message": "Japanese"
+  },
+  "calCoptic": {
+    "message": "Coptic"
+  },
+  "calEthiopic": {
+    "message": "Ethiopic"
+  },
+  "headBoth": {
+    "message": "Dates and times shown your way"
+  },
+  "headNone": {
+    "message": "Page already matches your settings"
+  },
+  "conversionSettings": {
+    "message": "Conversion settings"
+  },
+  "close": {
+    "message": "Close"
+  },
+  "calendar": {
+    "message": "Calendar"
+  },
+  "shownIn": {
+    "message": "Shown in $ZONE$. Click to see the page’s original.",
+    "placeholders": {
+      "zone": {
+        "content": "$1",
+        "example": "Europe/Berlin"
+      }
+    }
+  },
+  "badgeOrig": {
+    "message": "orig",
+    "description": "Small badge shown when a converted value is flipped back to the page original."
+  }
+}

@@ -1,0 +1,180 @@
+{
+  "appName": {
+    "message": "Horafold"
+  },
+  "appTitle": {
+    "message": "Horafold — 时区和日历转换器"
+  },
+  "appDesc": {
+    "message": "用您的时区和日历查看网页中的日期与时间。支持公历、波斯历、伊斯兰历等。可按网站启用。"
+  },
+  "actionTitle": {
+    "message": "Horafold — 转换此页面的日期和时间"
+  },
+  "popupLoading": {
+    "message": "正在加载…"
+  },
+  "popupUnavailable": {
+    "message": "Horafold 无法在此页面上运行"
+  },
+  "switchTitle": {
+    "message": "转换此网站上的日期和时间"
+  },
+  "headTimes": {
+    "message": "按您的时区显示时间"
+  },
+  "headDates": {
+    "message": "按您的日历显示日期"
+  },
+  "pageUses": {
+    "message": "页面使用"
+  },
+  "youSee": {
+    "message": "您看到"
+  },
+  "srcTitle": {
+    "message": "更改页面的时区或日历"
+  },
+  "dstTitle": {
+    "message": "更改您的时区或日历"
+  },
+  "tip": {
+    "message": "选择任意一侧以更改其时区或日历。"
+  },
+  "egNow": {
+    "message": "现在"
+  },
+  "egToday": {
+    "message": "今天"
+  },
+  "egBecomes": {
+    "message": "转换为"
+  },
+  "alreadyMatches": {
+    "message": "此页面已符合您的设置。"
+  },
+  "pickerSrcTitle": {
+    "message": "页面时区和日历"
+  },
+  "pickerDstTitle": {
+    "message": "您的时区和日历"
+  },
+  "pageCalendarLabel": {
+    "message": "页面日历：$CAL$",
+    "placeholders": {
+      "cal": {
+        "content": "$1"
+      }
+    }
+  },
+  "yourCalendarLabel": {
+    "message": "您的日历：$CAL$",
+    "placeholders": {
+      "cal": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchPlaceholder": {
+    "message": "搜索城市或 UTC 偏移量（例如 +5:30）"
+  },
+  "noZone": {
+    "message": "未找到匹配的时区。"
+  },
+  "saveFull": {
+    "message": "无法保存。Chrome 同步空间已满。"
+  },
+  "showConversions": {
+    "message": "显示转换结果"
+  },
+  "modeReplace": {
+    "message": "替换文本"
+  },
+  "modeHover": {
+    "message": "悬停时显示"
+  },
+  "moreSettings": {
+    "message": "更多设置"
+  },
+  "howToRead": {
+    "message": "日期格式"
+  },
+  "orderAuto": {
+    "message": "自动"
+  },
+  "orderMdy": {
+    "message": "月 / 日 / 年"
+  },
+  "orderDmy": {
+    "message": "日 / 月 / 年"
+  },
+  "useForNew": {
+    "message": "用于新网站"
+  },
+  "useForNewSub": {
+    "message": "在其他网站上使用这些初始设置。"
+  },
+  "footer": {
+    "message": "无跟踪。设置通过 Chrome 同步保存。"
+  },
+  "calAuto": {
+    "message": "自动检测"
+  },
+  "calGregory": {
+    "message": "公历"
+  },
+  "calPersian": {
+    "message": "波斯历 / 太阳回历"
+  },
+  "calIslamicUmalqura": {
+    "message": "伊斯兰历（乌姆古拉历）"
+  },
+  "calIslamicCivil": {
+    "message": "伊斯兰历（表格历）"
+  },
+  "calBuddhist": {
+    "message": "佛历"
+  },
+  "calIndian": {
+    "message": "印度国定历"
+  },
+  "calRoc": {
+    "message": "民国历"
+  },
+  "calJapanese": {
+    "message": "日本历"
+  },
+  "calCoptic": {
+    "message": "科普特历"
+  },
+  "calEthiopic": {
+    "message": "埃塞俄比亚历"
+  },
+  "headBoth": {
+    "message": "按您的方式显示日期和时间"
+  },
+  "headNone": {
+    "message": "页面已符合您的设置"
+  },
+  "conversionSettings": {
+    "message": "转换设置"
+  },
+  "close": {
+    "message": "关闭"
+  },
+  "calendar": {
+    "message": "日历"
+  },
+  "shownIn": {
+    "message": "按 $ZONE$ 显示。点击查看页面原文。",
+    "placeholders": {
+      "zone": {
+        "content": "$1"
+      }
+    }
+  },
+  "badgeOrig": {
+    "message": "原文",
+    "description": "Small badge shown when a converted value is flipped back to the page original."
+  }
+}
