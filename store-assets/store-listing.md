@@ -48,7 +48,7 @@ Horafold stays off on each site until you enable it there.
 
 - Homepage: https://github.com/Anisi/Horafold
 - Support: https://github.com/Anisi/Horafold/issues
-- Privacy policy: https://github.com/Anisi/Horafold/blob/publish-ready/PRIVACY.md
+- Privacy policy: https://github.com/Anisi/Horafold/blob/master/PRIVACY.md
 
 ## Privacy practices
 
