@@ -214,8 +214,10 @@
     return "gregory";
   }
 
+  // Group 4 captures the T/space separator so the scan can tell a real ISO
+  // offset from a hyphenated time range (see step 1).
   const RE_ISO_OFFSET =
-    /(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})(?::(\d{2}))?(?:\.\d+)?\s*(Z|[+-]\d{2}:?\d{2})/g;
+    /(\d{4})-(\d{2})-(\d{2})([T ])(\d{2}):(\d{2})(?::(\d{2}))?(?:\.\d+)?\s*(Z|[+-]\d{2}:?\d{2})/g;
   const RE_TIME_ONLY = new RegExp(`(?<![\\d:：])${TIME_RANGE}`, "g");
 
   const validTime = (h, mi, s) => h >= 0 && h <= 24 && mi >= 0 && mi <= 59 && (s === undefined || s <= 59);
@@ -362,13 +364,19 @@
 
     let m;
 
-    // 1) ISO strings carrying their own offset
+    // 1) ISO strings carrying their own offset. "YYYY-MM-DD HH:MM-HH:MM" is
+    // ambiguous — the trailing "-HH:MM" could be an offset or a range end — so
+    // only trust it as an offset when it's Z, uses the T separator, is a "+"
+    // offset (ranges never use "+"), or the time has seconds. Otherwise let it
+    // fall through to step 2 and be read as a range.
     RE_ISO_OFFSET.lastIndex = 0;
     while ((m = RE_ISO_OFFSET.exec(text))) {
+      const sep = m[4], hasSec = m[7] !== undefined, off = m[8];
+      if (!(off === "Z" || sep === "T" || off[0] === "+" || hasSec)) continue;
       const dt = new Date(m[0].replace(" ", "T"));
       if (isNaN(dt)) continue;
       const dp = zoneParts(dt, ctx.displayTz);
-      push(m, `${fmtDateParts(dp.y, dp.mo, dp.d, { kind: "ymd", sep: "-", hasYear: true }, ctx)} ${fmtTime(dp, { hasSec: m[6] !== undefined })}`);
+      push(m, `${fmtDateParts(dp.y, dp.mo, dp.d, { kind: "ymd", sep: "-", hasYear: true }, ctx)} ${fmtTime(dp, { hasSec })}`);
     }
 
     // 2) date + time

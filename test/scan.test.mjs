@@ -109,6 +109,16 @@ check("displayTz same as source is a no-op", run("2026-07-19 20:00", { tz: "Asia
 check("displayTz shifts the rendered date too", run("2026/07/19 23:00-01:30", { displayTz: "Asia/Tokyo" }), "2026/07/20 00:00-02:30");
 check("displayTz unset falls back to machine", run("2026-07-19 20:00"), "2026-07-19 14:00");
 
+console.log("\nISO offset vs hyphenated range");
+// Space + "-HH:MM" with no seconds → a range, not an offset (Shanghai -> Berlin, -6h).
+check("space hyphen range not offset", run("2026-07-19 10:00-12:00"), "2026-07-19 04:00-06:00");
+check("business-hours range not offset", run("2026-07-19 09:00-17:00"), "2026-07-19 03:00-11:00");
+// Real ISO offsets still convert from their offset (ignoring the source tz).
+check("space minus offset with seconds", run("2026-07-19 10:00:00-05:00"), "2026-07-19 17:00:00");
+check("T-separated offset", run("2026-07-19T10:00-05:00"), "2026-07-19 17:00");
+check("plus offset", run("2026-07-19 10:00:00+08:00"), "2026-07-19 04:00:00");
+check("Z still converts", run("2026-07-19T12:00:00Z"), "2026-07-19 14:00:00");
+
 console.log("\nbare dates (calendar-only, no time)");
 const bd = (text, over = {}) => run(text, { convertDates: true, ...over });
 check("iso date -> jalali", bd("2026-07-15", { displayCalendar: "persian" }), "1405-04-24");
