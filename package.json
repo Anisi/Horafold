@@ -1,0 +1,12 @@
+{
+  "name": "timelens",
+  "version": "1.0.0",
+  "description": "Chrome extension that rewrites dates and times on any page into your timezone and calendar.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "TZ=Europe/Berlin node test/scan.test.mjs",
+    "build": "rm -f timelens.zip && zip -r timelens.zip manifest.json *.js *.html *.css icons/icon16.png icons/icon48.png icons/icon128.png"
+  },
+  "license": "MIT"
+}

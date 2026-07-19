@@ -1,0 +1,12 @@
+node_modules/
+dist/
+*.zip
+.DS_Store
+.idea/
+
+# Icon design working/source files — not shipped (manifest uses icon16/48/128.png)
+icons/icon-master.png
+icons/icon-modern-concept.png
+icons/icon-modern-concept-source.png
+icons/logo-higgsfield-source.png
+icons/logo-higgsfield-transparent.png
