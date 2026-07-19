@@ -16,29 +16,26 @@ const TZLIST = [
   "Australia/Sydney", "Australia/Brisbane", "Pacific/Guam", "Pacific/Auckland", "Pacific/Fiji", "UTC"
 ];
 
+// Calendars in display order, each with its i18n message key. Single source of
+// truth — CAL_MSG (id -> key) is derived, so the two never drift. Labels come
+// from _locales, not from here.
 const CALENDARS = [
-  ["gregory", "Gregorian"],
-  ["persian", "Jalali / Solar Hijri"],
-  ["islamic-umalqura", "Hijri (Umm al-Qura)"],
-  ["islamic-civil", "Hijri (tabular)"],
-  ["buddhist", "Buddhist"],
-  ["indian", "Indian national"],
-  ["roc", "Minguo (ROC)"],
-  ["japanese", "Japanese"],
-  ["coptic", "Coptic"],
-  ["ethiopic", "Ethiopic"]
+  ["gregory", "calGregory"],
+  ["persian", "calPersian"],
+  ["islamic-umalqura", "calIslamicUmalqura"],
+  ["islamic-civil", "calIslamicCivil"],
+  ["buddhist", "calBuddhist"],
+  ["indian", "calIndian"],
+  ["roc", "calRoc"],
+  ["japanese", "calJapanese"],
+  ["coptic", "calCoptic"],
+  ["ethiopic", "calEthiopic"]
 ];
 const $ = (id) => document.getElementById(id);
 const t = (key, subs) => chrome.i18n.getMessage(key, subs) || "";
 const UI_LOCALE = t("@@ui_locale") || "en";
 
-// Calendar id -> message key (labels come from _locales, not the CALENDARS list).
-const CAL_MSG = {
-  auto: "calAuto", gregory: "calGregory", persian: "calPersian",
-  "islamic-umalqura": "calIslamicUmalqura", "islamic-civil": "calIslamicCivil",
-  buddhist: "calBuddhist", indian: "calIndian", roc: "calRoc",
-  japanese: "calJapanese", coptic: "calCoptic", ethiopic: "calEthiopic"
-};
+const CAL_MSG = Object.fromEntries([["auto", "calAuto"], ...CALENDARS]);
 const calLabel = (id) => t(CAL_MSG[id] || "calGregory");
 
 /** Fill static [data-i18n*] text/attributes and set the layout direction. */
@@ -95,10 +92,12 @@ function egFmt(tz, calendar, now) {
   const key = `${tz}|${calendar}`;
   let f = egFmtCache.get(key);
   if (!f) {
-    f = new Intl.DateTimeFormat(UI_LOCALE, {
-      timeZone: tz, calendar, month: "short", day: "numeric",
-      hour: "numeric", minute: "2-digit", second: "2-digit"
-    });
+    const opts = { calendar, month: "short", day: "numeric", hour: "numeric", minute: "2-digit", second: "2-digit" };
+    try {
+      f = new Intl.DateTimeFormat(UI_LOCALE, { timeZone: tz, ...opts });
+    } catch {
+      f = new Intl.DateTimeFormat(UI_LOCALE, opts); // stale/unknown zone -> local time
+    }
     egFmtCache.set(key, f);
   }
   return f.format(now);
@@ -108,12 +107,8 @@ const numFmt = new Intl.NumberFormat(UI_LOCALE, { useGrouping: false });
 const num2Fmt = new Intl.NumberFormat(UI_LOCALE, { useGrouping: false, minimumIntegerDigits: 2 });
 const calDate = ({ y, mo, d }) => `${numFmt.format(y)}-${num2Fmt.format(mo)}-${num2Fmt.format(d)}`;
 
-/** Mirrors content.js: dates are rewritten when the display or an explicit
- *  source calendar is non-Gregorian, even if the timezones match. */
-function calConverts() {
-  return cfg.displayCalendar !== "gregory" ||
-    (cfg.sourceCalendar !== "gregory" && cfg.sourceCalendar !== "auto");
-}
+// Whether a calendar conversion is active (shared with content.js via TZL).
+const calConverts = () => TZL.dateConversionActive(cfg);
 
 function renderExample() {
   if (!cfg) return;
@@ -194,7 +189,12 @@ function renderPickerList(query) {
   const cur = pickerSide === "src" ? cfg.tz : cfg.displayTz;
   // No query: a short curated list plus your own/current zones. Query: all zones.
   const pool = q ? ALL_TZ : [...new Set([cur, localTz, ...TZLIST])];
-  const rows = pool.map((id) => tzInfo(id))
+  // tzInfo builds a formatter per zone, so prefilter name queries on the id
+  // string first; only offset-style queries (with a digit/sign/colon) need to
+  // scan every zone's computed offset.
+  const offsetish = /[-+:\d]/.test(q);
+  const ids = q && !offsetish ? pool.filter((id) => id.toLowerCase().replace(/_/g, " ").includes(q)) : pool;
+  const rows = ids.map((id) => tzInfo(id))
     .filter((r) => !q || (`${r.city} ${r.region} ${r.id} ${r.offset}`).toLowerCase().includes(q))
     .sort((a, b) => a.offMin - b.offMin || a.city.localeCompare(b.city));
 
@@ -305,7 +305,9 @@ document.addEventListener("DOMContentLoaded", () => {
   segBtns = [...document.querySelectorAll(".seg__btn")];
   applyI18n();
   load();
-  setInterval(renderExample, 1000); // keep the live example ticking
+  // Only the live-clock example changes per second; the "today"/"already
+  // matches" states are static, so don't churn the DOM for them.
+  setInterval(() => { if (cfg && cfg.tz !== cfg.displayTz) renderExample(); }, 1000);
 
   $("enabled").addEventListener("change", save);
   $("order").addEventListener("change", save);

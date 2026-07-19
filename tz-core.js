@@ -385,28 +385,39 @@
       while ((m = p.re.exec(text))) {
         if (overlaps(m.index, m.index + m[0].length)) continue;
         const g = m.slice(1);
+        // Any recognized date+time we then reject must reserve its whole span,
+        // so step 3 can't convert the bare time in isolation and pair it with
+        // the rejected date.
+        const claim = () => blocked.push({ start: m.index, end: m.index + m[0].length });
         let info;
         try {
           info = p.parse(g.slice(0, p.n), ctx);
         } catch {
+          claim();
           continue;
         }
-        if (!info || !info.mo || info.mo < 1 || info.mo > 13 || info.d < 1 || info.d > 31) continue;
+        if (!info || !info.mo || info.mo < 1 || info.mo > 13 || info.d < 1 || info.d > 31) {
+          claim();
+          continue;
+        }
         const times = readTime(g, p.n);
-        // Malformed time (e.g. 24:00, 12:00:70): reserve the whole span so the
-        // bare-date pass below can't convert the date half in isolation.
+        // Malformed time, e.g. 24:00, 12:00:70.
         if (!times) {
-          blocked.push({ start: m.index, end: m.index + m[0].length });
+          claim();
           continue;
         }
 
+        // Impossible source date (e.g. Jalali Mehr 31, Feb 31): toGregorian
+        // returns null for non-Gregorian, and Date.UTC would silently roll a
+        // Gregorian overflow into a real but wrong date.
         const gd = TZCal.toGregorian(info.cal || "gregory", info.y, info.mo, info.d);
-        if (!gd) continue;
-        // Reject impossible dates (e.g. Feb 31, month 13): Date.UTC would
-        // otherwise silently roll them over into a real but wrong date.
+        if (!gd) {
+          claim();
+          continue;
+        }
         const chk = new Date(Date.UTC(gd.y, gd.mo - 1, gd.d));
         if (chk.getUTCFullYear() !== gd.y || chk.getUTCMonth() + 1 !== gd.mo || chk.getUTCDate() !== gd.d) {
-          blocked.push({ start: m.index, end: m.index + m[0].length });
+          claim();
           continue;
         }
 

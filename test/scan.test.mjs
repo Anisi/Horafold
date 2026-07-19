@@ -135,6 +135,10 @@ check("ip address left alone", bd("Visit 192.168.1.1 now", { displayCalendar: "p
 check("version number left alone", bd("release 2020.1.15", { displayCalendar: "persian" }), "");
 check("dotted date left alone", bd("2026.07.19", { displayCalendar: "persian" }), "");
 check("slash bare date still converts", bd("2026/07/15", { displayCalendar: "persian" }), "1405/04/24");
+// code-review: a rejected date must block its span, not leak the bare time to step 3
+check("impossible jalali date+time left alone", bd("1404/07/31 10:00", { sourceCalendar: "persian", displayCalendar: "gregory" }), "");
+check("out-of-range day+time left alone", run("2026-05-35 10:00"), "");
+check("out-of-range month+time left alone", run("2026-14-05 10:00"), "");
 // code-review: malformed time must block the whole span, not convert the date half
 // ("/" avoids the separate ISO-offset false-match that a hyphen date triggers)
 check("bad-time span fully left alone", bd("2026/07/19 10:00-12:00:70", { displayCalendar: "persian" }), "");

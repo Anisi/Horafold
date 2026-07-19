@@ -25,6 +25,14 @@
     };
   }
 
+  /** Whether bare dates are worth converting: the display calendar is
+   *  non-Gregorian, or an explicit non-Gregorian source calendar is set.
+   *  Shared so the popup preview and the content script never disagree. */
+  function dateConversionActive(cfg) {
+    return cfg.displayCalendar !== "gregory" ||
+      (cfg.sourceCalendar !== "gregory" && cfg.sourceCalendar !== "auto");
+  }
+
   /** Hostname for http(s) pages we can act on, else null. */
   function hostOf(url) {
     try {
@@ -35,5 +43,5 @@
     }
   }
 
-  root.TZL = { BADGE_COLOR, pad, localDefaults, hostOf };
+  root.TZL = { BADGE_COLOR, pad, localDefaults, dateConversionActive, hostOf };
 })(typeof globalThis !== "undefined" ? globalThis : this);

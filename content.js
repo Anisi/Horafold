@@ -55,12 +55,9 @@
     return /^islamic/.test(cfg.displayCalendar) ? cfg.displayCalendar : "persian";
   }
 
-  /** Bare dates are only worth converting (and scanning for) when the display
-   *  or an explicit source calendar is non-Gregorian — otherwise it's a no-op. */
-  function dateConversionActive() {
-    return cfg.displayCalendar !== "gregory" ||
-      (cfg.sourceCalendar !== "gregory" && cfg.sourceCalendar !== "auto");
-  }
+  /** Bare dates are only worth converting (and scanning for) when a calendar
+   *  conversion is active. Shared with the popup via TZL. */
+  const dateConversionActive = () => TZL.dateConversionActive(cfg);
 
   /** The calendar a source date/year is written in, honoring "auto". */
   function sourceCalendarFor(year) {
