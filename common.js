@@ -17,6 +17,7 @@
     const r = Intl.DateTimeFormat().resolvedOptions();
     return {
       tz: r.timeZone || "UTC",
+      displayTz: r.timeZone || "UTC", // where to show times; defaults to your own zone
       sourceCalendar: "auto",
       displayCalendar: r.calendar || "gregory",
       dateOrder: "auto",

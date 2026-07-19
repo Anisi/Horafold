@@ -3,130 +3,98 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>TimeLens</title>
+    <title>Horafold</title>
     <link rel="stylesheet" href="popup.css" />
   </head>
   <body>
-    <main class="shell">
-      <header class="hero">
-        <div class="hero__glow" aria-hidden="true"></div>
-        <div class="brand">
-          <img class="brand__mark" src="icons/icon128.png" alt="" width="46" height="46" />
-          <div>
-            <h1>TimeLens</h1>
-            <p>See every time in your world.</p>
-          </div>
+    <main class="pop" id="pop">
+      <!-- Header: brand + host stacked, primary toggle inline -->
+      <header class="head">
+        <img class="head__mark" src="icons/icon128.png" alt="" width="34" height="34" />
+        <div class="head__id">
+          <h1>Horafold</h1>
+          <div class="host" id="host">Loading…</div>
         </div>
-
-        <div class="site-status">
-          <div class="site-status__copy">
-            <span class="eyebrow">Current site</span>
-            <span class="host" id="host">Loading…</span>
-          </div>
-          <label class="switch" for="enabled">
-            <input type="checkbox" id="enabled" />
-            <span class="switch__track" aria-hidden="true"><span class="switch__thumb"></span></span>
-            <span class="switch__label">Off</span>
-          </label>
-        </div>
+        <label class="switch" for="enabled" title="Convert dates and times on this site">
+          <input type="checkbox" id="enabled" aria-label="Convert dates and times on this site" />
+          <span class="switch__track" aria-hidden="true"><span class="switch__thumb"></span></span>
+        </label>
       </header>
 
-      <section class="card journey" aria-labelledby="conversion-title">
-        <div class="section-heading">
-          <span class="section-index">01</span>
-          <div>
-            <h2 id="conversion-title">Conversion</h2>
-            <p>Tell TimeLens how to read this page.</p>
+      <!-- Everything below dims when the site is off -->
+      <div class="body" id="body">
+        <!-- Headline: the conversion, both sides tappable -->
+        <section class="conv" aria-label="Conversion settings">
+          <div class="conv__head" id="convHead">Times shown in your timezone</div>
+          <div class="conv__route">
+            <button type="button" class="conv__side" id="srcSide" title="Change the page's timezone or calendar">
+              <span class="conv__kick">Page uses</span>
+              <span class="conv__city"><span id="srcCity">—</span><i class="chev" aria-hidden="true"></i></span>
+              <span class="conv__meta" id="srcMeta"></span>
+            </button>
+            <div class="conv__arrow" id="arrow" aria-hidden="true">→</div>
+            <button type="button" class="conv__side conv__side--you" id="dstSide" title="Change your timezone or calendar">
+              <span class="conv__kick conv__kick--you">You see</span>
+              <span class="conv__city"><span id="dstCity">—</span><i class="chev" aria-hidden="true"></i></span>
+              <span class="conv__meta conv__meta--you" id="dstMeta"></span>
+            </button>
           </div>
-        </div>
+          <div class="conv__eg" id="egRow" aria-live="polite"></div>
+          <p class="conv__tip">Select either side to change its timezone or calendar.</p>
 
-        <div class="route">
-          <div class="route__rail" aria-hidden="true">
-            <span class="route__dot"></span>
-            <span class="route__line"></span>
-            <span class="route__arrow">↓</span>
-          </div>
-
-          <div class="route__fields">
-            <div class="route__stop">
-              <label for="tz"><span class="field-kicker">From</span> Page timezone</label>
-              <div class="select-wrap">
-                <select id="tz"></select>
-              </div>
-              <div class="select-wrap select-wrap--quiet">
-                <select id="srcCal" aria-label="Calendar used on this page"></select>
-              </div>
+          <!-- Unified timezone + calendar picker -->
+          <div class="picker" id="picker" hidden>
+            <div class="picker__head">
+              <span class="picker__title" id="pickerTitle"></span>
+              <button type="button" class="picker__close" id="pickerClose" aria-label="Close">✕</button>
             </div>
+            <div class="sel picker__cal"><select id="pickerCal" aria-label="Calendar"></select></div>
+            <input type="text" id="pickerSearch" class="picker__search" placeholder="Search city or UTC offset (for example, +5:30)" autocomplete="off" />
+            <div class="picker__list" id="pickerList" role="listbox"></div>
+          </div>
+        </section>
 
-            <div class="route__stop route__stop--destination">
-              <label for="dispCal"><span class="field-kicker">To</span> My calendar</label>
-              <div class="select-wrap">
-                <select id="dispCal"></select>
-              </div>
-            </div>
+        <!-- Display style — compact segmented control -->
+        <div class="field field--row">
+          <label id="modeLabel">Show conversions</label>
+          <div class="seg" role="group" aria-labelledby="modeLabel">
+            <button type="button" class="seg__btn" data-mode="replace" aria-pressed="true">Replace text</button>
+            <button type="button" class="seg__btn" data-mode="tooltip" aria-pressed="false">On hover</button>
           </div>
         </div>
 
-        <div class="preview" id="preview" aria-live="polite">
-          <span class="preview__label">Right now</span>
-          <strong class="preview__value">…</strong>
-          <span class="preview__meta">…</span>
-        </div>
-      </section>
-
-      <section class="card preferences" aria-labelledby="display-title">
-        <div class="section-heading section-heading--compact">
-          <span class="section-index">02</span>
-          <div>
-            <h2 id="display-title">On the page</h2>
-            <p>Choose how conversions appear.</p>
-          </div>
-        </div>
-
-        <div class="field">
-          <label for="mode">Display style</label>
-          <div class="select-wrap">
-            <select id="mode">
-              <option value="replace">Replace dates and times</option>
-              <option value="tooltip">Show conversion on hover</option>
-            </select>
-          </div>
-          <p class="field__hint" id="modeHint">Converted values are softly highlighted and can be clicked to reveal the original.</p>
-        </div>
-
-        <details class="advanced">
+        <!-- One disclosure for the long tail -->
+        <details class="more">
           <summary>
-            <span>Reading preferences</span>
-            <span class="advanced__hint">For numeric dates</span>
+            <span>More settings</span>
             <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" /></svg>
           </summary>
-          <div class="advanced__body">
-            <label for="order">Date order <span class="example">1/7/2026</span></label>
-            <div class="select-wrap select-wrap--quiet">
+          <div class="more__body">
+            <label for="order">How to read <span class="eg">1/7/2026</span></label>
+            <div class="sel sel--quiet">
               <select id="order">
                 <option value="auto">Automatic</option>
                 <option value="mdy">Month / Day / Year</option>
                 <option value="dmy">Day / Month / Year</option>
               </select>
             </div>
+            <label class="check" for="asDefault">
+              <input type="checkbox" id="asDefault" />
+              <span class="check__box" aria-hidden="true">
+                <svg viewBox="0 0 16 16"><path d="m3.5 8 3 3 6-6" /></svg>
+              </span>
+              <span>
+                <strong>Use for new sites</strong>
+                <small>Start other sites with these settings.</small>
+              </span>
+            </label>
           </div>
         </details>
-
-        <label class="default-row" for="asDefault">
-          <input type="checkbox" id="asDefault" />
-          <span class="checkmark" aria-hidden="true">
-            <svg viewBox="0 0 16 16"><path d="m3.5 8 3 3 6-6" /></svg>
-          </span>
-          <span>
-            <strong>Use for new sites</strong>
-            <small>Save these choices as your starting point.</small>
-          </span>
-        </label>
-      </section>
+      </div>
 
       <footer>
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 13 3v4.1c0 3.1-2 5.9-5 7.4-3-1.5-5-4.3-5-7.4V3l5-1.5Z" /><path d="m5.8 8 1.4 1.4 3-3" /></svg>
-        Private by design. Settings stay in your browser.
+        No tracking. Settings saved with Chrome Sync.
       </footer>
     </main>
 

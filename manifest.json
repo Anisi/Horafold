@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "TimeLens — Timezone & Calendar Rewriter",
+  "name": "Horafold — Timezone & Calendar Converter",
   "version": "1.0.0",
-  "description": "Rewrites dates and times on any page into your timezone and calendar (Gregorian, Jalali, Hijri and more). Enable per site.",
+  "description": "See webpage dates and times in your timezone and calendar. Supports Gregorian, Jalali, Hijri, and more. Enable it per site.",
   "minimum_chrome_version": "99",
   "permissions": ["storage"],
   "host_permissions": ["<all_urls>"],
@@ -13,7 +13,7 @@
     "128": "icons/icon128.png"
   },
   "action": {
-    "default_title": "TimeLens",
+    "default_title": "Horafold — Convert this page's dates and times",
     "default_popup": "popup.html",
     "default_icon": {
       "16": "icons/icon16.png",

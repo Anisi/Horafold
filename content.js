@@ -1,5 +1,5 @@
 /**
- * TimeLens — content script.
+ * Horafold — content script.
  * Idle until the current host is enabled in the popup.
  */
 (() => {
@@ -9,6 +9,9 @@
   const LOCAL_TZ = Intl.DateTimeFormat().resolvedOptions().timeZone || "local time";
   const DEFAULTS = { enabled: false, ...TZL.localDefaults() };
   const pad = TZL.pad;
+
+  /** Human label for the zone converted values are shown in. */
+  const destLabel = () => (cfg.displayTz || LOCAL_TZ).replace(/_/g, " ");
 
   let cfg = { ...DEFAULTS };
   let running = false;
@@ -30,7 +33,7 @@
     if (area !== "sync" || (!changes.sites && !changes.defaults)) return;
     const prev = { ...cfg };
     await loadConfig();
-    const changed = ["tz", "sourceCalendar", "displayCalendar", "dateOrder", "mode"].some((k) => prev[k] !== cfg[k]);
+    const changed = ["tz", "displayTz", "sourceCalendar", "displayCalendar", "dateOrder", "mode"].some((k) => prev[k] !== cfg[k]);
     if (!cfg.enabled) stop();
     else if (!prev.enabled || changed) {
       stop();
@@ -49,6 +52,13 @@
    *  Hijri, not Persian. Mirrors pickCalendar()'s year heuristic in tz-core. */
   function autoNonGregorian() {
     return /^islamic/.test(cfg.displayCalendar) ? cfg.displayCalendar : "persian";
+  }
+
+  /** Bare dates are only worth converting (and scanning for) when the display
+   *  or an explicit source calendar is non-Gregorian — otherwise it's a no-op. */
+  function dateConversionActive() {
+    return cfg.displayCalendar !== "gregory" ||
+      (cfg.sourceCalendar !== "gregory" && cfg.sourceCalendar !== "auto");
   }
 
   /** The calendar a source date/year is written in, honoring "auto". */
@@ -87,7 +97,9 @@
       year: new Date().getFullYear(),
       sourceCalendar: cfg.sourceCalendar,
       displayCalendar: cfg.displayCalendar,
+      displayTz: cfg.displayTz,
       autoNonGregorian: autoNonGregorian(),
+      convertDates: dateConversionActive(),
       // Only bare times read this; computing it walks up to 6 ancestors, so keep
       // it lazy — most nodes match a dated pattern and never touch it.
       get contextDate() {
@@ -118,17 +130,19 @@
     span.dataset.tzlLocal = local;
     span.dataset.tzlOriginal = original;
     span.title = tooltipMode
-      ? `${local} — ${LOCAL_TZ}`
-      : `Converted to ${LOCAL_TZ}. Click to show the original.`;
+      ? `${local} — ${destLabel()}`
+      : `Shown in ${destLabel()}. Click to see the page's original.`;
     return span;
   }
 
   function processTextNode(node) {
     if (!convertible(node)) return;
     const text = node.nodeValue;
-    // normalizeDigits already folds Persian/Arabic digits to ASCII, so a single
-    // \d[:：]\d{2} prefilter covers every script.
-    if (!text || text.length > 3000 || !/\d[:：]\d{2}/.test(TZCore.normalizeDigits(text))) return;
+    if (!text || text.length > 3000) return;
+    // normalizeDigits folds Persian/Arabic digits to ASCII, so one prefilter
+    // covers every script. Bare dates are only scanned when they can change.
+    const norm = TZCore.normalizeDigits(text);
+    if (!/\d[:：]\d{2}/.test(norm) && !(dateConversionActive() && TZCore.hasDate(norm))) return;
 
     const hits = TZCore.scan(text, scanCtx(node));
     if (!hits.length) return;
@@ -175,8 +189,9 @@
       ? new Date(attr.replace(" ", "T"))
       : TZCore.zonedToDate(+y, +mo, +d, +h, +mi, s ? +s : 0, cfg.tz);
     if (isNaN(dt)) return null;
-    const c = TZCal.fromGregorian(cfg.displayCalendar, dt.getFullYear(), dt.getMonth() + 1, dt.getDate());
-    return `${c.y}-${pad(c.mo)}-${pad(c.d)} ${pad(dt.getHours())}:${pad(dt.getMinutes())}`;
+    const p = TZCore.zoneParts(dt, cfg.displayTz); // wall clock in the destination zone
+    const c = TZCal.fromGregorian(cfg.displayCalendar, p.y, p.mo, p.d);
+    return `${c.y}-${pad(c.mo)}-${pad(c.d)} ${pad(p.h)}:${pad(p.mi)}`;
   }
 
   /** <time datetime="..."> converted from its machine-readable value. */
@@ -194,10 +209,10 @@
       el.classList.add("tzl");
       if (cfg.mode === "tooltip") {
         el.classList.add("tzl-hint");
-        el.title = `${local} — ${LOCAL_TZ}`;
+        el.title = `${local} — ${destLabel()}`;
       } else {
         el.textContent = local;
-        el.title = `Converted to ${LOCAL_TZ}. Click to show the original.`;
+        el.title = `Shown in ${destLabel()}. Click to see the page's original.`;
       }
     }
   }
@@ -225,8 +240,8 @@
     el.classList.toggle("tzl-original", !showingOriginal);
     el.classList.toggle("tzl-hint", !showingOriginal && cfg.mode === "tooltip");
     el.title = showingOriginal
-      ? `Converted to ${LOCAL_TZ}. Click to show the original.`
-      : `${el.dataset.tzlLocal} — ${LOCAL_TZ}`;
+      ? `Shown in ${destLabel()}. Click to see the page's original.`
+      : `${el.dataset.tzlLocal} — ${destLabel()}`;
   });
 
   // --- lifecycle ------------------------------------------------------------
