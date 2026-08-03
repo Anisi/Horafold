@@ -88,4 +88,4 @@ Contributions are welcome — bug reports, timezone/calendar edge cases, and tra
 
 ## License
 
-[MIT](LICENSE) © Sami
+[MIT](LICENSE) © Mojtaba
